@@ -1,0 +1,11 @@
+titulo: "[Título do livro 1]"
+ano: "[ano]"
+organizacao: "[nomes]"
+editora: "[Editora]"
+isbn: "[número]"
+doi: "[número]"
+pdf: "https://zenodo.org"
+citar: "https://zenodo.org"
+ordem: 1
+provisorio: true
+publicado: true

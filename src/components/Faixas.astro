@@ -1,0 +1,8 @@
+---
+const cores = ['#E8691C', '#F5B323', '#D4264A', '#6B2C91', '#0E7C73'];
+---
+<div class="faixas" aria-hidden="true">{cores.map((c) => <span style={`background:${c}`} />)}</div>
+<style>
+  .faixas { display: flex; height: 5px; }
+  span { flex: 1; }
+</style>

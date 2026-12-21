@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import { cor, gts, link, membrosPorPrograma, textoPagina } from '../lib/rede';
+const { nome, introducao } = await textoPagina('gts');
+const lista = gts.map((g) => ({ ...g, cor: cor(g.numero - 1), ...membrosPorPrograma(g) }));
+---
+<Base titulo={nome} descricao={introducao}>
+  <Abertura pagina="gts" />
+  <section class="faixa linha conteudo">
+    <div class="coluna indice">
+      <span class="olho-escuro">Os {gts.length} GTs</span>
+      <nav aria-label="Escolher Grupo de Trabalho">
+        {lista.map((g) => <a href={`#gt-${g.numero}`} data-gt={g.numero} style={`--c:${g.cor}`}><span class="num">GT {g.numero}</span><span>{g.titulo}</span></a>)}
+      </nav>
+    </div>
+    <div class="coluna fichas">
+      {lista.map((g) => (
+        <article id={`gt-${g.numero}`} data-ficha={g.numero} style={`--c:${g.cor}`} tabindex="-1">
+          <span class="olho-escuro colorido">Grupo de Trabalho {g.numero}</span>
+          <h2>{g.titulo}</h2>
+          <p>{g.descricao}</p>
+          {g.ementa.length > 0 && <div class="coluna ementa"><span class="olho-escuro">Ementa</span><ul>{g.ementa.map((t) => <li>{t}</li>)}</ul></div>}
+          <div class="coluna participantes">
+            <div class="linha contagem"><span class="olho-escuro">Quem participa</span><span>{g.total} pesquisadoras e pesquisadores de {g.grupos.length} programas</span></div>
+            <div class="grupos">
+              {g.grupos.map((x) => (
+                <div class="coluna grupo">
+                  <div class="topo">
+                    {x.logo ? <img src={link(x.logo)} alt="" width="44" height="44" loading="lazy" /> : <span class="iniciais" aria-hidden="true">{x.sigla.split(' ')[0].slice(0, 4)}</span>}
+                    <div class="coluna"><span class="sigla">{x.sigla}</span><span class="qtd">{x.nomes.length === 1 ? '1 pesquisador(a)' : `${x.nomes.length} pesquisadores`}</span></div>
+                  </div>
+                  <ul>{x.nomes.map((n) => <li>{n}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<script>
+  const itens = document.querySelectorAll<HTMLElement>('[data-gt]');
+  const fichas = document.querySelectorAll<HTMLElement>('[data-ficha]');
+  const mostrar = (n: string) => {
+    fichas.forEach((f) => (f.hidden = f.dataset.ficha !== n));
+    itens.forEach((i) => (i.dataset.gt === n ? i.setAttribute('aria-current', 'true') : i.removeAttribute('aria-current')));
+  };
+  const abrir = (n: string) => {
+    mostrar(n);
+    const ficha = document.getElementById(`gt-${n}`)!;
+    // Em telas largas a ficha já está ao lado da lista; só rola quando ela não está visível.
+    const { top } = ficha.getBoundingClientRect();
+    if (top < 0 || top > innerHeight * 0.6) ficha.scrollIntoView();
+    ficha.focus({ preventScroll: true });
+  };
+  itens.forEach((i) =>
+    i.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      history.replaceState(null, '', `#gt-${i.dataset.gt}`);
+      abrir(i.dataset.gt!);
+    }),
+  );
+  const doEndereco = () => {
+    const n = /^#gt-(\d+)$/.exec(location.hash)?.[1];
+    const existe = n && document.getElementById(`gt-${n}`);
+    if (existe) { mostrar(n); existe.scrollIntoView(); }
+    return Boolean(existe);
+  };
+  if (!doEndereco() && fichas[0]) mostrar(fichas[0].dataset.ficha!);
+  window.addEventListener('hashchange', doEndereco);
+</script>
+<style>
+  .conteudo { padding-block: 56px 96px; gap: 32px; align-items: flex-start; }
+  .olho-escuro { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .colorido { color: var(--c); }
+  .indice { flex: 1 1 320px; min-width: 0; gap: 10px; }
+  nav { display: flex; flex-direction: column; gap: 4px; max-height: 980px; overflow-y: auto; padding-right: 6px; }
+  nav a { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; color: var(--azul); text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1.35; }
+  nav a:hover { border-color: var(--c); color: var(--azul); }
+  nav a:focus-visible { outline-offset: -3px; }
+  nav a[aria-current] { background: var(--lilas); border-color: var(--c); font-weight: 700; }
+  .num { flex: 0 0 46px; height: 28px; border-radius: 4px; background: var(--c); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .fichas { flex: 999 1 560px; min-width: 0; gap: 32px; }
+  article { background: #fff; border: 1px solid var(--linha); border-top: 6px solid var(--c); border-radius: 8px; padding: 36px; display: flex; flex-direction: column; gap: 22px; }
+  article:focus { outline: none; }
+  h2 { font-size: 34px; line-height: 1.15; }
+  p { font-size: 18px; line-height: 1.6; color: var(--texto); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .ementa { gap: 10px; }
+  .ementa ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ementa li { font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 999px; background: var(--lilas); }
+  .participantes { gap: 14px; }
+  .contagem { align-items: baseline; gap: 8px 14px; }
+  .contagem span:last-child { font-size: 14px; color: var(--texto); }
+  .grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .grupo { border: 1px solid var(--linha); border-radius: 10px; padding: 16px; gap: 12px; background: #fcfcfe; }
+  .grupo ul { display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.35; }
+  .topo { display: flex; align-items: center; gap: 12px; }
+  .topo .coluna { gap: 2px; }
+  .topo img, .iniciais { width: 44px; height: 44px; border-radius: 50%; flex: 0 0 44px; box-shadow: 0 0 0 1px var(--linha); }
+  .iniciais { background: var(--azul); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .sigla { font-family: var(--marca); font-weight: 800; font-size: 16px; }
+  .qtd { font-size: 13px; color: var(--texto); }
+  @media (max-width: 600px) { article { padding: 26px 20px; } h2 { font-size: 28px; } }
+</style>

@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import Provisorio from '../components/Provisorio.astro';
+import { cor, dossies, link, livros, textoPagina } from '../lib/rede';
+const { nome, introducao } = await textoPagina('publicacoes');
+// Se tudo na lista é provisório, o selo fica no título da seção; senão, em cada item.
+const livrosProvisorios = livros.length > 0 && livros.every((l) => l.provisorio);
+const dossiesProvisorios = dossies.length > 0 && dossies.every((d) => d.provisorio);
+const passos = [
+  ['O GT propõe um tema', 'Um Grupo de Trabalho define o recorte do dossiê e quem vai organizá-lo.'],
+  ['Uma revista acolhe', 'A revista de um programa membro abre a chamada e cuida da avaliação por pares.'],
+  ['A Rede divulga', 'O site, o YouTube e o Instagram da ReBraDH divulgam os artigos e seus autores.'],
+];
+const juntar = (...t: (string | undefined | false)[]) => t.filter(Boolean).join(' · ');
+---
+<Base titulo={nome} descricao={introducao}>
+  <Abertura pagina="publicacoes" />
+  {livros.length > 0 && (
+    <section class="faixa coluna livros">
+      <div class="coluna cabeca"><span class="olho">Livros</span><h2>Livros da Rede {livrosProvisorios && <Provisorio />}</h2></div>
+      <div class="linha lista">
+        {livros.map((l) => (
+          <article class="cartao linha">
+            {l.capa ? <img class="capa" src={link(l.capa)} alt={`Capa do livro ${l.titulo}`} loading="lazy" /> : <div class="capa sem-imagem">Capa do livro</div>}
+            <div class="coluna dados">
+              <span class="rotulo">Livro · {l.ano}</span>
+              <h3>{l.titulo} {l.provisorio && !livrosProvisorios && <Provisorio />}</h3>
+              <span class="miudo">{juntar(`Organização: ${l.organizacao}`, l.editora)}</span>
+              <span class="miudo">{juntar(l.isbn && `ISBN ${l.isbn}`, l.doi && `DOI ${l.doi}`)}</span>
+              <div class="linha links">{l.pdf && <a href={l.pdf}>Baixar PDF gratuito</a>}{l.citar && <a href={l.citar}>Como citar</a>}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+  <section class="lilas dossies">
+    <div class="faixa coluna">
+      <div class="linha apresentacao">
+        <div class="coluna"><span class="olho roxo">Dossiês temáticos</span><h2>Sem revista própria: a Rede publica nas revistas de quem faz parte dela.</h2></div>
+        <p class="apoio">Em vez de criar mais um periódico, os Grupos de Trabalho organizam dossiês em revistas já consolidadas dos programas membros. Isso fortalece essas revistas e leva a pesquisa da Rede a leitores que já as acompanham.</p>
+      </div>
+      <div class="passos">{passos.map(([t, d], i) => <div class="coluna" style={`--c:${cor(i)}`}><span class="numero">{i + 1}</span><h3>{t}</h3><p class="miudo">{d}</p></div>)}</div>
+      {dossies.length > 0 && <h3 class="subtitulo">Dossiês publicados e em andamento {dossiesProvisorios && <Provisorio />}</h3>}
+      {dossies.length > 0 && (
+        <div class="grade">
+          {dossies.map((d) => (
+            <article class="cartao coluna">
+              <span class="rotulo roxo">{juntar('Dossiê', d.gt && `GT ${d.gt}`, d.ano)}</span>
+              <h3>{d.titulo} {d.provisorio && !dossiesProvisorios && <Provisorio />}</h3>
+              <span class="miudo">Publicado na {[d.revista, d.instituicao].filter(Boolean).join(', ')}</span>
+              <span class="miudo">Organização: {d.organizacao}</span>
+              {d.link && <a href={d.link}>Acessar o dossiê →</a>}
+            </article>
+          ))}
+        </div>
+      )}
+      <div class="linha convite">
+        <div class="coluna"><span class="serifa">Sua revista quer receber um dossiê da Rede?</span><span>Editoras e editores de periódicos dos programas membros podem propor uma parceria.</span></div>
+        <a href={link('/contato/')}>Propor um dossiê</a>
+      </div>
+    </div>
+  </section>
+  <section class="faixa coluna acesso">
+    <span class="olho verde">Acesso aberto</span><h2>Tudo em um só lugar, para sempre</h2>
+    <p class="apoio">Sugestão: reunir os livros e dossiês numa comunidade da ReBraDH no <a href="https://zenodo.org">Zenodo</a>, um repositório público e gratuito que dá a cada obra um DOI permanente. <Provisorio /></p>
+  </section>
+</Base>
+<style>
+  h2 { font-size: 40px; line-height: 1.15; }
+  h3 { font-family: var(--serifa); font-weight: 600; line-height: 1.25; }
+  .livros { padding-block: 64px 40px; gap: 28px; }
+  .cabeca { gap: 10px; }
+  .lista { gap: 20px; }
+  .livros article { flex: 1 1 min(440px, 100%); min-width: 0; gap: 24px; padding: 28px; }
+  .capa { flex: 0 0 150px; width: 150px; height: 210px; border-radius: 4px; object-fit: contain; font-size: 13px; padding: 0; }
+  .dados { flex: 1 1 220px; min-width: 0; gap: 10px; }
+  .dados h3 { font-size: 24px; }
+  .miudo { line-height: 1.25; }
+  .passos .miudo { line-height: 1.55; }
+  .links { gap: 16px; margin-top: auto; font-size: 15px; font-weight: 600; }
+  .dossies { margin-top: 40px; }
+  .dossies > div { padding-block: 80px; gap: 32px; }
+  .apresentacao { gap: 24px 56px; align-items: flex-end; }
+  .apresentacao .coluna { flex: 1 1 420px; min-width: 0; gap: 12px; }
+  .apresentacao p { flex: 1 1 380px; min-width: 0; }
+  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .passos div { gap: 10px; padding: 24px; border-top: 4px solid var(--c); background: #fff; border-radius: 0 0 6px 6px; }
+  .passos h3 { font: 700 18px var(--sans); }
+  .numero { font-family: var(--serifa); font-size: 32px; font-weight: 700; color: var(--c); }
+  .subtitulo { font-size: 28px; margin-top: 16px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+  .grade article { gap: 10px; padding: 26px; }
+  .grade h3 { font-size: 22px; }
+  .rotulo.roxo { color: var(--roxo); }
+  .grade a { font-size: 15px; font-weight: 600; margin-top: 4px; }
+  .convite { align-items: center; justify-content: space-between; gap: 20px; background: var(--azul); color: #fff; border-radius: 8px; padding: 32px 36px; }
+  .convite .coluna { flex: 1 1 460px; min-width: 0; gap: 6px; font-size: 16px; }
+  .convite .serifa { font-size: 26px; }
+  .convite a { background: #fff; color: var(--azul); text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 999px; }
+  .convite a:hover { background: var(--amarelo); }
+  .acesso { padding-block: 64px 96px; gap: 10px; }
+  .acesso h2 { font-size: 32px; }
+</style>

@@ -1,0 +1,22 @@
+---
+import { cor, dia, mesAno, type Evento } from '../lib/rede';
+interface Props { evento: Evento; indice: number; futuro?: boolean }
+const { evento: e, indice, futuro = false } = Astro.props;
+const detalhes = [e.etapa, futuro ? 'Agendado' : 'Realizado', e.formato, e.local].filter(Boolean).join(' · ');
+const acao = futuro ? { href: e.inscricao, texto: 'Fazer inscrição' } : { href: e.gravacao, texto: 'Assistir a gravação' };
+---
+<article class="linha">
+  <div class="data" style={`background:${cor(indice)}`}><span class="dia">{dia(e.data)}</span><span class="mes">{mesAno(e.data)}</span></div>
+  <div class="coluna"><span class="rotulo">{detalhes}</span><h3>{e.titulo}</h3>{e.descricao && <p class="miudo">{e.descricao}</p>}</div>
+  {acao.href && <a href={acao.href}>{acao.texto}</a>}
+</article>
+<style>
+  article { gap: 20px 32px; align-items: center; padding: 28px 0; border-top: 2px solid var(--azul); }
+  .data { flex: 0 0 104px; display: flex; flex-direction: column; align-items: center; color: #fff; border-radius: 6px; padding: 14px 0; }
+  .dia { font-family: var(--serifa); font-size: 36px; font-weight: 700; line-height: 1; }
+  .mes { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+  .coluna { flex: 1 1 360px; min-width: 0; gap: 6px; }
+  h3 { font-family: var(--serifa); font-size: 26px; font-weight: 600; line-height: 1.2; }
+  a { background: var(--azul); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; }
+  a:hover { background: var(--rosa); color: #fff; }
+</style>

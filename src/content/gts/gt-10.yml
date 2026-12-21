@@ -1,0 +1,101 @@
+numero: 10
+titulo: "Direito, Tecnologia e Sociedade Digital"
+descricao: "Este GT discute as transformações do Direito e dos Direitos Humanos diante das tecnologias digitais, da inteligência artificial e das arquiteturas algorítmicas, explorando os impactos da inovação sobre a privacidade, a cidadania e a democracia."
+ementa:
+  - "Direito e Tecnologias Digitais"
+  - "Inteligência Artificial, Algoritmos e Direitos Fundamentais"
+  - "Proteção de Dados e Privacidade"
+  - "Democracia Digital e Regulação de Plataformas"
+  - "Novos Direitos e Inovação Tecnológica"
+membros:
+  - nome: "Rodrigo Goldschmidt"
+    programas:
+      - "UNESC"
+  - nome: "Aleteia Hummes Thaines"
+    programas:
+      - "PUC-Campinas"
+  - nome: "Claudio Jose Franzolin"
+    programas:
+      - "PUC-Campinas"
+  - nome: "Juliana Paganini"
+    programas:
+      - "UNESC"
+  - nome: "Marcelo de Araújo"
+    programas:
+      - "UFRJ"
+  - nome: "Carlos Alberto P. das Neves Bolonha"
+    programas:
+      - "UFRJ"
+  - nome: "Felipe Comarela Milanez"
+    programas:
+      - "UFOP"
+  - nome: "Renata Barbosa De Almeida"
+    programas:
+      - "UFOP"
+  - nome: "Roberto Henrique Pôrto Nogueira"
+    programas:
+      - "UFOP"
+  - nome: "Mateus de Oliveira Fornasier"
+    programas:
+      - "UNIJUÍ"
+  - nome: "Dennis Verbicaro Soares"
+    programas:
+      - "CESUPA"
+  - nome: "Patrícia Verônica N. C. Sobral de Souza"
+    programas:
+      - "UNIT"
+  - nome: "Henrique Ribeiro Cardoso"
+    programas:
+      - "UNIT"
+  - nome: "Clara Cardoso Machado Jaborandy"
+    programas:
+      - "UNIT"
+  - nome: "Diogo de Calasans Melo Andrade"
+    programas:
+      - "UNIT"
+  - nome: "Gustavo Santos"
+    programas:
+      - "UNICAP"
+  - nome: "Alexandre Pimentel"
+    programas:
+      - "UNICAP"
+  - nome: "Maria Rita Holanda"
+    programas:
+      - "UNICAP"
+  - nome: "Theresa Nóbrega"
+    programas:
+      - "UNICAP"
+  - nome: "Stefano Toscano"
+    programas:
+      - "UNICAP"
+  - nome: "Alexandre Saldanha"
+    programas:
+      - "UNICAP"
+  - nome: "Dennis Verbicaro"
+    programas:
+      - "UFPA"
+  - nome: "Leonardo de Andrade Mattietto"
+    programas:
+      - "UNIRIO"
+  - nome: "Oswaldo Pereira de Lima Junior"
+    programas:
+      - "UNIRIO"
+  - nome: "Willis Santiago Guerra Filho"
+    programas:
+      - "UNIRIO"
+  - nome: "Alejandro Knaesel Arrabal"
+    programas:
+      - "FURB"
+  - nome: "Clovis Reis"
+    programas:
+      - "FURB"
+  - nome: "Feliciano Alcides Dias"
+    programas:
+      - "FURB"
+  - nome: "Giselle Marie Krepsky"
+    programas:
+      - "FURB"
+  - nome: "Raquel Fabiana Lopes Sparemberger"
+    programas:
+      - "FURB"
+      - "FURG"

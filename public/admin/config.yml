@@ -1,0 +1,312 @@
+# Configuração do painel de edição (Decap CMS). Não coloque senhas aqui: este arquivo é público.
+backend:
+  name: github
+  repo: rebradh/site-rebradh
+  branch: main
+  # Pede ao GitHub acesso somente a repositórios públicos.
+  auth_scope: public_repo
+  # Endereço do serviço de login (Cloudflare Worker). Troque pelo endereço criado no passo a passo.
+  base_url: https://TROCAR-PELO-ENDERECO-DO-WORKER.workers.dev
+  commit_messages:
+    create: 'Painel: cria {{collection}} "{{slug}}"'
+    update: 'Painel: atualiza {{collection}} "{{slug}}"'
+    delete: 'Painel: exclui {{collection}} "{{slug}}"'
+    uploadMedia: 'Painel: envia "{{path}}"'
+    deleteMedia: 'Painel: exclui "{{path}}"'
+
+# Só vale no computador de quem desenvolve, com "npm run painel" ligado.
+local_backend: true
+
+locale: pt
+site_url: https://www.rebradh.com.br
+display_url: https://www.rebradh.com.br
+logo_url: /img/logo-rebradh.webp
+media_folder: public/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: noticias
+    label: Notícias
+    label_singular: Notícia
+    folder: src/content/noticias
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    identifier_field: titulo
+    summary: '{{titulo}}'
+    sortable_fields: [data, titulo]
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: categoria, label: Categoria, widget: select, options: [Notícia, Publicação, Evento, Comunicado], default: Notícia }
+      - { name: data, label: Data, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD, required: false }
+      - { name: resumo, label: Resumo, widget: text, hint: Uma ou duas frases. Aparece nos cartões e nas buscas. }
+      - { name: imagem, label: Imagem, widget: image, required: false, hint: 'Deitada (paisagem), de preferência com menos de 500 KB.' }
+      - { name: imagem_alt, label: Descrição da imagem, widget: string, required: false, hint: Descreva a imagem para quem usa leitor de tela. }
+      - { name: destaque, label: Mostrar em destaque, widget: boolean, default: false, required: false, hint: 'Só uma notícia aparece em destaque: a mais recente entre as marcadas.' }
+      - &ordem { name: ordem, label: Ordem, widget: number, value_type: int, default: 100, required: false, hint: Números menores aparecem primeiro. }
+      - &provisorio { name: provisorio, label: Texto provisório, widget: boolean, default: false, required: false, hint: Mostra o selo amarelo PROVISÓRIO. Desligue quando o texto estiver pronto. }
+      - &publicado { name: publicado, label: Visível no site, widget: boolean, default: true, required: false, hint: Desligue para esconder sem apagar. }
+      - { name: body, label: Texto completo, widget: markdown }
+
+  - name: eventos
+    label: Eventos
+    label_singular: Evento
+    description: A data decide sozinha se o evento aparece em "Próximos eventos" ou em "Eventos realizados".
+    folder: src/content/eventos
+    create: true
+    extension: yml
+    slug: '{{fields.data}}-{{slug}}'
+    identifier_field: titulo
+    summary: '{{titulo}}'
+    sortable_fields: [data, titulo]
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: data, label: Data do evento, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD }
+      - { name: etapa, label: Etapa, widget: string, required: false, hint: 'Exemplo: Etapa IV' }
+      - { name: ciclo, label: Ciclo, widget: string, required: false, default: I Ciclo de Workshops Quadrienal 2025–2028, hint: Eventos com o mesmo ciclo aparecem juntos. Deixe em branco para eventos avulsos. }
+      - { name: formato, label: Formato, widget: select, options: [Online, Presencial, Híbrido], default: Online }
+      - { name: local, label: Local, widget: string, required: false }
+      - { name: descricao, label: Descrição, widget: text, required: false }
+      - { name: inscricao, label: Link de inscrição, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - { name: gravacao, label: Link da gravação, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - *ordem
+      - *publicado
+
+  - name: seminarios
+    label: Seminários Nacionais
+    label_singular: Seminário Nacional
+    folder: src/content/seminarios
+    create: true
+    extension: yml
+    slug: '{{slug}}'
+    identifier_field: titulo
+    summary: '{{titulo}} ({{quando}})'
+    editor: { preview: false }
+    fields:
+      - { name: numero, label: Número em romanos, widget: string, hint: 'Exemplo: V' }
+      - { name: titulo, label: Título, widget: string, hint: 'Exemplo: V Seminário Nacional' }
+      - { name: quando, label: Quando, widget: string, hint: 'Exemplo: set 2023' }
+      - { name: local, label: Local, widget: string }
+      - { name: descricao, label: Descrição, widget: text, required: false }
+      - *ordem
+      - *provisorio
+      - *publicado
+
+  - name: livros
+    label: 'Publicações: livros'
+    label_singular: Livro
+    folder: src/content/publicacoes/livros
+    create: true
+    extension: yml
+    slug: '{{slug}}'
+    identifier_field: titulo
+    summary: '{{titulo}} ({{ano}})'
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: ano, label: Ano, widget: string }
+      - { name: organizacao, label: Organização, widget: string, hint: Nomes de quem organizou. }
+      - { name: editora, label: Editora, widget: string, required: false }
+      - { name: isbn, label: ISBN, widget: string, required: false }
+      - { name: doi, label: DOI, widget: string, required: false }
+      - { name: capa, label: Capa, widget: image, required: false }
+      - { name: pdf, label: Link do PDF, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - { name: citar, label: Link de como citar, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - *ordem
+      - *provisorio
+      - *publicado
+
+  - name: dossies
+    label: 'Publicações: dossiês'
+    label_singular: Dossiê
+    folder: src/content/publicacoes/dossies
+    create: true
+    extension: yml
+    slug: '{{slug}}'
+    identifier_field: titulo
+    summary: '{{titulo}} ({{ano}})'
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: gt, label: Número do GT, widget: string, required: false }
+      - { name: ano, label: Ano, widget: string }
+      - { name: revista, label: Revista, widget: string }
+      - { name: instituicao, label: Instituição da revista, widget: string, required: false }
+      - { name: organizacao, label: Organização, widget: string }
+      - { name: link, label: Link do dossiê, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - *ordem
+      - *provisorio
+      - *publicado
+
+  - name: programas
+    label: Programas
+    label_singular: Programa
+    folder: src/content/programas
+    create: true
+    extension: yml
+    slug: '{{slug}}'
+    identifier_field: sigla
+    summary: '{{sigla}} · {{local}}'
+    editor: { preview: false }
+    fields:
+      - { name: sigla, label: Sigla, widget: string, hint: Os GTs usam a sigla para achar o programa. Se mudar aqui, refaça a escolha nos GTs. }
+      - { name: instituicao, label: Instituição, widget: string }
+      - { name: programa, label: Nome do programa, widget: string }
+      - { name: nivel, label: Nível, widget: select, options: [Mestrado, Doutorado, Mestrado e Doutorado] }
+      - { name: nota, label: Nota Capes, widget: string, hint: 'Exemplo: Nota 4 Capes' }
+      - { name: local, label: Cidade/UF, widget: string }
+      - { name: regiao, label: Região, widget: select, options: [Norte, Nordeste, Centro-Oeste, Sudeste, Sul] }
+      - { name: logo, label: Logo, widget: image, required: false, hint: Imagem quadrada. }
+      - { name: site, label: Site, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - *ordem
+
+  - name: gts
+    label: Grupos de Trabalho
+    label_singular: Grupo de Trabalho
+    folder: src/content/gts
+    create: true
+    extension: yml
+    slug: 'gt-{{fields.numero}}'
+    identifier_field: titulo
+    summary: 'GT {{numero}} · {{titulo}}'
+    sortable_fields: [numero, titulo]
+    editor: { preview: false }
+    fields:
+      - { name: numero, label: Número, widget: number, value_type: int, min: 1 }
+      - { name: titulo, label: Título, widget: string }
+      - { name: descricao, label: Descrição, widget: text }
+      - { name: ementa, label: Temas da ementa, label_singular: Tema, widget: list, collapsed: false, field: { name: tema, label: Tema, widget: string } }
+      - name: membros
+        label: Membros
+        label_singular: Membro
+        widget: list
+        collapsed: true
+        summary: '{{fields.nome}}'
+        hint: 'A página Programas usa esta lista. Escreva o nome sempre do mesmo jeito em todos os GTs.'
+        fields:
+          - { name: nome, label: Nome, widget: string }
+          - { name: programas, label: Programa(s), widget: relation, collection: programas, value_field: sigla, search_fields: [sigla, instituicao], display_fields: [sigla], multiple: true, min: 1, options_length: 50 }
+
+  - name: coordenacao
+    label: Coordenação
+    label_singular: Pessoa da coordenação
+    folder: src/content/coordenacao
+    create: true
+    extension: yml
+    slug: '{{slug}}'
+    identifier_field: nome
+    summary: '{{cargo}} · {{nome}}'
+    editor: { preview: false }
+    fields:
+      - { name: nome, label: Nome, widget: string }
+      - { name: cargo, label: Cargo, widget: string, hint: 'Exemplo: Coordenação Norte' }
+      - { name: programa, label: Programa, widget: string, hint: 'Exemplo: PPGD/UNESC' }
+      - { name: foto, label: Foto, widget: image, required: false, hint: Imagem quadrada. }
+      - *ordem
+
+  - name: historia
+    label: Linha do tempo
+    label_singular: Marco
+    folder: src/content/historia
+    create: true
+    extension: yml
+    slug: '{{slug}}'
+    identifier_field: titulo
+    summary: '{{quando}} · {{titulo}}'
+    editor: { preview: false }
+    fields:
+      - { name: quando, label: Quando, widget: string }
+      - { name: titulo, label: Título, widget: string }
+      - { name: texto, label: Texto, widget: text }
+      - *ordem
+
+  - name: memoria
+    label: Fotos da memória
+    label_singular: Foto
+    folder: src/content/memoria
+    create: true
+    extension: yml
+    slug: '{{slug}}'
+    identifier_field: legenda
+    summary: '{{legenda}}'
+    editor: { preview: false }
+    fields:
+      - { name: foto, label: Foto, widget: image }
+      - { name: descricao, label: Descrição da foto, widget: string, hint: Descreva a foto para quem usa leitor de tela. }
+      - { name: legenda, label: Legenda, widget: string }
+      - *ordem
+
+  - name: textos
+    label: Textos e contatos
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Aviso do topo, contatos e redes
+        file: src/data/site.json
+        fields:
+          - { name: aviso_ativo, label: Mostrar a faixa de aviso no topo, widget: boolean, required: false }
+          - { name: aviso, label: Texto do aviso, widget: string, required: false }
+          - { name: email, label: E-mail, widget: string }
+          - { name: youtube, label: Link do YouTube, widget: string }
+          - { name: youtube_nome, label: Nome no YouTube, widget: string }
+          - { name: instagram, label: Link do Instagram, widget: string }
+          - { name: instagram_nome, label: Nome no Instagram, widget: string }
+          - { name: mastodon, label: Link do Mastodon, widget: string, required: false, hint: Deixe em branco para não mostrar. }
+          - { name: mastodon_nome, label: Nome no Mastodon, widget: string, required: false }
+          - { name: mastodon_provisorio, label: Mastodon provisório, widget: boolean, required: false }
+          - { name: endereco, label: Endereço da secretaria, widget: text }
+          - { name: coordenacao_nota, label: Nota sobre a eleição da coordenação, widget: string, required: false }
+      - name: paginas
+        label: Título e introdução das páginas
+        file: src/content/textos/paginas.yml
+        fields:
+          - name: inicio
+            label: 'Página: Início'
+            widget: object
+            collapsed: true
+            hint: 'No título, o trecho entre *asteriscos* fica em destaque. {programas} e {gts} viram os totais atuais.'
+            fields: &pagina
+              - { name: nome, label: Nome, widget: string }
+              - { name: titulo, label: Título, widget: string }
+              - { name: introducao, label: Introdução, widget: text }
+          - name: rede
+            label: 'Página: A Rede'
+            widget: object
+            collapsed: true
+            fields: *pagina
+          - name: programas
+            label: 'Página: Programas'
+            widget: object
+            collapsed: true
+            fields: *pagina
+          - name: gts
+            label: 'Página: Grupos de Trabalho'
+            widget: object
+            collapsed: true
+            fields: *pagina
+          - name: publicacoes
+            label: 'Página: Publicações'
+            widget: object
+            collapsed: true
+            fields: *pagina
+          - name: eventos
+            label: 'Página: Eventos'
+            widget: object
+            collapsed: true
+            fields: *pagina
+          - name: noticias
+            label: 'Página: Notícias'
+            widget: object
+            collapsed: true
+            fields: *pagina
+          - name: contato
+            label: 'Página: Contato'
+            widget: object
+            collapsed: true
+            fields: *pagina

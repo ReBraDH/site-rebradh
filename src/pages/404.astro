@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { link } from '../lib/rede';
+---
+<Base titulo="Página não encontrada" descricao="A página procurada não existe ou mudou de endereço.">
+  <section class="faixa coluna" style="padding-block:96px;gap:20px;align-items:flex-start">
+    <span class="olho">Erro 404</span>
+    <h1 style="font-size:clamp(36px,5vw,56px);line-height:1.1">Página não encontrada</h1>
+    <p class="apoio">O endereço pode ter mudado. Volte ao início e procure pelo menu.</p>
+    <a class="botao" href={link('/')}>Ir para o início</a>
+  </section>
+</Base>

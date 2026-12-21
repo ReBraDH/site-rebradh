@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/montserrat/800.css';
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { link } from '../lib/rede';
+
+interface Props { titulo?: string; descricao: string; imagem?: string }
+const { titulo, descricao, imagem = '/img/compartilhar.png' } = Astro.props;
+const NOME = 'ReBraDH · Rede Brasileira de Pesquisa Jurídica em Direitos Humanos';
+const tituloCompleto = titulo ? `${titulo} · ReBraDH` : NOME;
+const caminho = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length);
+const canonico = new URL(caminho, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    <link rel="icon" type="image/png" href={link('/img/icone.png')} />
+    <link rel="alternate" type="application/rss+xml" title="Notícias da ReBraDH" href={link('/rss.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="ReBraDH" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={new URL(imagem, Astro.site)} />
+  </head>
+  <body>
+    <Cabecalho />
+    <main id="conteudo"><slot /></main>
+    <Rodape />
+  </body>
+</html>

@@ -1,0 +1,32 @@
+inicio:
+  nome: Início
+  titulo: "Pesquisa jurídica *em rede*, a serviço da dignidade humana."
+  introducao: "Desde 2019, a ReBraDH articula {programas} programas de pós-graduação em Direito, nas cinco regiões do Brasil, em torno da pesquisa jurídica em direitos humanos."
+rede:
+  nome: A Rede
+  titulo: "Pesquisa jurídica em direitos humanos, construída em rede desde 2019."
+  introducao: "A ReBraDH articula programas de pós-graduação em Direito de todas as regiões do país. Seus integrantes realizam seminários nacionais, disciplinas em rede, publicações, projetos conjuntos e intercâmbios acadêmicos."
+programas:
+  nome: Programas
+  titulo: "{programas} programas de pós-graduação em Direito, nas cinco regiões do Brasil."
+  introducao: "Os programas membros sustentam a Rede: deles vêm os pesquisadores dos Grupos de Trabalho, os eventos e as publicações. A secretaria executiva fica na UNESC, em Criciúma/SC."
+gts:
+  nome: Grupos de Trabalho
+  titulo: "A pesquisa da Rede se organiza em {gts} Grupos de Trabalho."
+  introducao: "Cada GT reúne pesquisadoras e pesquisadores de diferentes instituições em torno de um campo temático. Escolha um GT para ver a ementa e quem participa."
+publicacoes:
+  nome: Publicações
+  titulo: "Livros e dossiês da Rede, em acesso aberto."
+  introducao: "A ReBraDH publica livros coletivos e organiza dossiês temáticos em revistas científicas dos programas membros."
+eventos:
+  nome: Eventos
+  titulo: "A agenda da Rede."
+  introducao: "Workshops, seminários e encontros dos programas membros. As gravações ficam disponíveis no canal da ReBraDH no YouTube."
+noticias:
+  nome: Notícias
+  titulo: "O que acontece na Rede."
+  introducao: "Novidades dos programas membros, lançamentos de publicações e comunicados da ReBraDH."
+contato:
+  nome: Contato
+  titulo: "Fale com a Rede."
+  introducao: "Para participar, propor parcerias, convidar para eventos ou tirar dúvidas sobre as pesquisas."

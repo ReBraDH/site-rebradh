@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import { site, textoPagina } from '../lib/rede';
+const { nome, introducao } = await textoPagina('contato');
+const assuntos = ['Quero que minha instituição participe', 'Parceria ou convite para evento', 'Dúvida sobre uma pesquisa', 'Imprensa', 'Outro assunto'];
+---
+<Base titulo={nome} descricao={introducao}>
+  <Abertura pagina="contato" />
+  <section class="faixa linha">
+    <form data-email={site.email} aria-label="Formulário de contato">
+      <div class="linha dupla">
+        <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required /></div>
+        <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+      </div>
+      <div class="campo"><label for="inst">Instituição (opcional)</label><input id="inst" name="inst" type="text" autocomplete="organization" /></div>
+      <div class="campo"><label for="assunto">Assunto</label><select id="assunto" name="assunto">{assuntos.map((a) => <option>{a}</option>)}</select></div>
+      <div class="campo"><label for="msg">Mensagem</label><textarea id="msg" name="msg" rows="6" required></textarea></div>
+      <div class="aceite"><input id="lgpd" type="checkbox" required /><label for="lgpd">Concordo que meus dados sejam usados só para responder a esta mensagem, conforme a LGPD.</label></div>
+      <div><button class="botao" type="submit">Enviar mensagem</button></div>
+      <p class="miudo" role="status" id="retorno"></p>
+    </form>
+    <aside class="coluna">
+      <div class="canais coluna">
+        <h2>Outros canais</h2>
+        <div class="coluna"><span class="canal">E-mail</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div class="coluna"><span class="canal">Instagram</span><a href={site.instagram}>{site.instagram_nome}</a></div>
+        <div class="coluna"><span class="canal">YouTube</span><a href={site.youtube}>{site.youtube_nome}</a></div>
+        <div class="coluna"><span class="canal">Secretaria executiva</span><span class="endereco">{site.endereco}</span></div>
+      </div>
+      <p class="miudo">Ao enviar, seu programa de e-mail abre com a mensagem pronta para {site.email}. Este site não guarda seus dados.</p>
+    </aside>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-email]')!;
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const d = new FormData(form);
+    const inst = String(d.get('inst') ?? '').trim();
+    const corpo = [String(d.get('msg')), '', `Nome: ${d.get('nome')}`, `E-mail: ${d.get('email')}`, ...(inst ? [`Instituição: ${inst}`] : [])].join('\r\n');
+    const para = form.dataset.email;
+    document.getElementById('retorno')!.textContent = `Se o seu programa de e-mail não abriu, escreva diretamente para ${para}.`;
+    location.href = `mailto:${para}?subject=${encodeURIComponent(`[Site] ${d.get('assunto')}`)}&body=${encodeURIComponent(corpo)}`;
+  });
+</script>
+<style>
+  section { padding-block: 72px 96px; gap: 56px; }
+  form { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .dupla { gap: 20px; }
+  .dupla .campo { flex: 1 1 240px; }
+  .campo { display: flex; flex-direction: column; gap: 8px; }
+  .campo label { font-weight: 600; font-size: 15px; }
+  .campo > :last-child { font: 16px var(--sans); color: var(--azul); padding: 13px 14px; border: 1.5px solid var(--azul); border-radius: 6px; background: #fff; width: 100%; }
+  textarea { resize: vertical; }
+  .aceite { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--texto); }
+  .aceite input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+  button { font-family: inherit; padding: 15px 28px; cursor: pointer; }
+  aside { flex: 1 1 320px; min-width: 0; gap: 28px; }
+  .canais { background: var(--azul); color: var(--fundo); border-radius: 8px; padding: 32px; gap: 18px; }
+  .canais .coluna { gap: 4px; }
+  h2 { font-size: 26px; }
+  .canal { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--amarelo); font-weight: 700; }
+  .canais a { color: #fff; font-size: 17px; overflow-wrap: anywhere; }
+  .canais a:hover { color: var(--amarelo); }
+  .endereco { white-space: pre-line; font-size: 16px; line-height: 1.5; }
+</style>

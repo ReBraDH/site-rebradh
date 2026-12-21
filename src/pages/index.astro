@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import Faixas from '../components/Faixas.astro';
+import { cor, dataCurta, eventosRealizados, gts, link, programas, site, textoPagina, totalRegioes } from '../lib/rede';
+
+const { titulo, introducao } = await textoPagina('inicio');
+// O trecho entre *asteriscos* no título aparece em rosa e itálico.
+const partes = titulo.split('*');
+const ultimo = eventosRealizados[0];
+const recentes = eventosRealizados.slice(0, 3);
+const ciclo = ultimo?.ciclo ?? 'Eventos realizados';
+const numeros = [
+  ['2019', 'fundada na sede da Capes'],
+  [`${totalRegioes} regiões`, 'presença em todo o Brasil'],
+  [programas.length, 'programas de pós-graduação'],
+  [gts.length, 'Grupos de Trabalho'],
+];
+const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCompare(b.sigla, 'pt-BR'));
+---
+<Base descricao={introducao}>
+  <section class="abertura">
+    <div class="faixa linha">
+      <div class="coluna chamada">
+        <span class="olho verde">Pesquisa · Direitos humanos · Cooperação</span>
+        <h1>{partes.map((t, i) => (i % 2 ? <em>{t}</em> : t))}</h1>
+        <p>{introducao}</p>
+        <div class="linha botoes"><a class="botao" href={link('/a-rede/')}>Conheça a Rede <span aria-hidden="true">→</span></a><a class="botao contorno" href={site.youtube}>Assista no YouTube</a></div>
+      </div>
+      {ultimo && (
+        <div class="video">
+          <a href={ultimo.gravacao ?? link('/eventos/')}>
+            <div class="tela">
+              <img src={link('/img/simbolo-rebradh.webp')} alt="" width="500" height="365" />
+              <span class="tocar"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff" /></svg></span>
+              <span class="selo">{[ultimo.etapa, dataCurta(ultimo.data)].filter(Boolean).join(' · ')}</span>
+            </div>
+            <div class="coluna legenda">
+              <span class="rotulo">{['Último evento', ultimo.ciclo].filter(Boolean).join(' · ')}</span>
+              <span class="serifa titulo">{ultimo.titulo}</span>
+              <span class="ver">{ultimo.gravacao ? 'Assistir no YouTube →' : 'Ver eventos →'}</span>
+            </div>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="numeros">
+    <Faixas />
+    <div class="faixa">{numeros.map(([n, t]) => <div class="coluna"><strong>{n}</strong><span>{t}</span></div>)}</div>
+  </section>
+
+  <section class="faixa coluna gts">
+    <div class="entre">
+      <div class="coluna cabeca"><span class="olho">Grupos de Trabalho</span><h2>{gts.length} GTs, uma agenda comum de pesquisa</h2></div>
+      <a class="botao contorno" href={link('/grupos-de-trabalho/')}>Ver ementas e membros</a>
+    </div>
+    <div class="lista">
+      {gts.map((g) => <a href={link(`/grupos-de-trabalho/#gt-${g.numero}`)}><span class="num" style={`background:${cor(g.numero - 1)}`}>GT {g.numero}</span><span>{g.titulo}</span></a>)}
+    </div>
+  </section>
+
+  <section class="lilas membros">
+    <div class="faixa coluna">
+      <span class="olho">Programas membros</span>
+      <h2>{programas.length} programas de pós-graduação em Direito, do Amapá ao Rio Grande do Sul</h2>
+      <div class="logos">{comLogo.map((p) => <a href={link(`/programas/#${p.sigla}`)} title={p.sigla}><img src={link(p.logo!)} alt={p.sigla} width="96" height="96" loading="lazy" /></a>)}</div>
+      <a class="botao contorno" href={link('/programas/')}>Conheça os programas</a>
+    </div>
+  </section>
+
+  {recentes.length > 0 && (
+    <section class="faixa linha aconteceu">
+      <div class="coluna intro">
+        <span class="olho">Já aconteceu</span><h2>{ciclo}</h2>
+        <p class="apoio">Os encontros do ciclo foram transmitidos e estão gravados no canal da Rede no YouTube.</p>
+        <div class="linha botoes"><a class="botao contorno" href={link('/eventos/')}>Ver eventos</a><a class="botao contorno" href={link('/noticias/')}>Ver notícias</a></div>
+      </div>
+      <div class="cartoes">
+        {recentes.map((e, i) => (
+          <a href={e.gravacao ?? link('/eventos/')} style={`--c:${cor(i)}`}>
+            <span class="rotulo">{[e.etapa, dataCurta(e.data)].filter(Boolean).join(' · ')}</span>
+            <span class="serifa titulo">{e.titulo}</span>
+            <span class="ver">{e.gravacao ? 'Assistir no YouTube →' : 'Ver eventos →'}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .abertura { background: #fff; overflow: hidden; }
+  .abertura > div { padding-block: 64px 80px; align-items: center; gap: 48px; }
+  .chamada { flex: 1 1 520px; min-width: 0; gap: 26px; }
+  h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.03; letter-spacing: -.01em; }
+  h1 em { font-style: italic; font-weight: 400; color: var(--rosa); }
+  .chamada p { font-size: 20px; line-height: 1.6; max-width: 580px; color: var(--texto); }
+  .botoes { gap: 14px; }
+  .chamada .botoes { margin-top: 6px; }
+  .video { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
+  .video a { width: 100%; max-width: 500px; text-decoration: none; color: var(--azul); background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px rgba(22, 25, 74, .12); }
+  .tela { position: relative; aspect-ratio: 16 / 9; background: var(--azul); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .tela img { position: absolute; right: -30px; bottom: -40px; width: 260px; height: auto; opacity: .35; }
+  .tocar { position: relative; width: 76px; height: 76px; border-radius: 50%; background: var(--rosa); display: flex; align-items: center; justify-content: center; }
+  .selo { position: absolute; left: 16px; top: 16px; background: var(--amarelo); font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 4px 10px; border-radius: 3px; text-transform: uppercase; }
+  .legenda { padding: 22px 24px; gap: 8px; }
+  .legenda .rotulo { letter-spacing: .1em; }
+  .titulo { font-size: 22px; line-height: 1.25; }
+  .ver { font-size: 15px; font-weight: 600; color: var(--rosa); }
+
+  .numeros { background: var(--azul); color: #fff; }
+  .numeros .faixa { padding-block: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; }
+  .numeros .coluna { gap: 4px; }
+  .numeros strong { font-family: var(--serifa); font-size: 36px; }
+  .numeros span { font-size: 15px; font-weight: 500; opacity: .92; }
+
+  .gts { padding-block: 96px 40px; gap: 40px; }
+  .cabeca { gap: 12px; max-width: 700px; }
+  .gts h2, .aconteceu h2 { font-size: 44px; line-height: 1.1; }
+  .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0 32px; }
+  .lista a { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linha); text-decoration: none; color: var(--azul); font-size: 16px; font-weight: 500; line-height: 1.4; }
+  .lista a:hover { color: var(--rosa); }
+  .num { flex: 0 0 46px; height: 28px; border-radius: 4px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+
+  .membros { margin-top: 56px; }
+  .membros > div { padding-block: 72px; gap: 28px; align-items: center; text-align: center; }
+  .membros h2 { font-size: 40px; max-width: 760px; }
+  .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 1000px; }
+  .logos a { border-radius: 50%; background: #fff; box-shadow: 0 4px 14px rgba(22, 25, 74, .1); }
+  .logos img { border-radius: 50%; display: block; }
+
+  .aconteceu { padding-block: 64px 96px; gap: 48px; }
+  .intro { flex: 1 1 300px; min-width: 0; gap: 16px; }
+  .cartoes { flex: 2 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .cartoes a { text-decoration: none; color: var(--azul); display: flex; flex-direction: column; gap: 12px; padding: 22px 0; border-top: 3px solid var(--c); }
+  .cartoes .rotulo { color: var(--c); }
+</style>

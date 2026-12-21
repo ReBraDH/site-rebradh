@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Abertura from '../../components/Abertura.astro';
+import Provisorio from '../../components/Provisorio.astro';
+import { dataCurta, link, noticias, textoPagina } from '../../lib/rede';
+const { nome, introducao } = await textoPagina('noticias');
+const destaque = noticias.find((n) => n.data.destaque) ?? noticias[0];
+const demais = noticias.filter((n) => n !== destaque);
+const provisorias = demais.length > 0 && demais.every((n) => n.data.provisorio);
+const quando = (d?: Date) => (d ? dataCurta(d) : '[dd/mm/aaaa]');
+---
+<Base titulo={nome} descricao={introducao}>
+  <Abertura pagina="noticias" />
+  {destaque && (
+    <section class="faixa destaque">
+      <article class="cartao linha">
+        {destaque.data.imagem ? <img src={link(destaque.data.imagem)} alt={destaque.data.imagem_alt ?? ''} /> : <div class="sem-imagem">Imagem da notícia em destaque</div>}
+        <div class="coluna">
+          <span class="olho">Em destaque</span>
+          <h2>{destaque.data.titulo}</h2>
+          <p class="apoio">{destaque.data.resumo} {destaque.data.provisorio && <Provisorio />}</p>
+          {(destaque.data.data || destaque.data.provisorio) && <span class="data">{quando(destaque.data.data)}</span>}
+          <a href={link(`/noticias/${destaque.id}/`)}>Ler a notícia completa →</a>
+        </div>
+      </article>
+    </section>
+  )}
+  <section class="faixa coluna mais">
+    <div class="entre"><h2>Mais notícias {provisorias && <Provisorio />}</h2><span class="miudo">Também disponível por <a href={link('/rss.xml')}>feed RSS</a></span></div>
+    <div class="grade">
+      {demais.map(({ id, data: n }) => (
+        <article class="coluna">
+          {n.imagem ? <img src={link(n.imagem)} alt={n.imagem_alt ?? ''} loading="lazy" /> : <div class="sem-imagem">Imagem da notícia</div>}
+          <div class="coluna">
+            <span class="rotulo"><span>{n.categoria}</span>{(n.data || n.provisorio) && <span class="cinza">{quando(n.data)}</span>}</span>
+            <h3>{n.titulo} {n.provisorio && !provisorias && <Provisorio />}</h3>
+            <p class="miudo">{n.resumo}</p>
+            <a href={link(`/noticias/${id}/`)} aria-label={`Ler mais: ${n.titulo}`}>Ler mais →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  h2 { font-size: 36px; line-height: 1.15; }
+  .destaque { padding-block: 64px 40px; }
+  .destaque article { gap: 32px; align-items: center; overflow: hidden; }
+  .destaque .sem-imagem, .destaque img { flex: 1 1 440px; min-width: 0; aspect-ratio: 16 / 10; object-fit: cover; font-size: 15px; }
+  .destaque .coluna { flex: 1 1 380px; min-width: 0; padding: 32px; gap: 14px; }
+  .data { font-size: 14px; color: var(--texto); }
+  .destaque a { font-weight: 600; font-size: 16px; }
+  .mais { padding-block: 32px 96px; gap: 28px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .grade article { background: #fff; border: 1px solid #ded6c6; border-radius: 6px; overflow: hidden; }
+  .grade .sem-imagem, .grade img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .grade .coluna .coluna { padding: 22px; gap: 10px; }
+  .rotulo { display: flex; gap: 10px; }
+  .cinza { color: var(--texto); }
+  h3 { font-family: var(--serifa); font-size: 22px; font-weight: 600; line-height: 1.25; }
+  .grade a { font-weight: 600; font-size: 15px; }
+</style>

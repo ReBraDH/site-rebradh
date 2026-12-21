@@ -1,0 +1,34 @@
+---
+import Faixas from './Faixas.astro';
+import { MENU, link, site } from '../lib/rede';
+const atual = Astro.url.pathname;
+const ativo = (href: string) => (href === '/' ? atual === link('/') : atual.startsWith(link(href)));
+---
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+{site.aviso_ativo && site.aviso && <div class="aviso">{site.aviso}</div>}
+<header>
+  <div class="marca">
+    <img class="rede esq" src={link('/img/rede-esq.svg')} alt="" width="300" height="210" />
+    <img class="rede dir" src={link('/img/rede-dir.svg')} alt="" width="300" height="210" />
+    <a href={link('/')}><img class="logo" src={link('/img/logo-rebradh.webp')} width="600" height="178" alt="ReBraDH, Rede Brasileira de Pesquisa Jurídica em Direitos Humanos, página inicial" /></a>
+  </div>
+  <nav aria-label="Principal">
+    <div>{MENU.map((m) => <a href={link(m.href)} aria-current={ativo(m.href) ? 'page' : undefined}>{m.rotulo}</a>)}</div>
+  </nav>
+  <Faixas />
+</header>
+<style>
+  .aviso { background: var(--azul); color: #fff; font-size: 13px; font-weight: 600; text-align: center; padding: 8px 16px; letter-spacing: .02em; }
+  .marca { position: relative; overflow: hidden; background: #fafafc; padding: 28px 32px; display: flex; justify-content: center; }
+  .rede { position: absolute; top: 10px; max-width: none; opacity: .95; }
+  .esq { left: -10px; }
+  .dir { right: -10px; }
+  .marca a { position: relative; display: block; }
+  .logo { display: block; height: 150px; width: auto; object-fit: contain; }
+  nav { background: var(--azul); overflow-x: auto; }
+  nav div { max-width: 1248px; min-width: max-content; margin: 0 auto; padding: 0 24px; display: flex; justify-content: center; gap: 0 28px; white-space: nowrap; }
+  nav a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 16px 4px 13px; border-bottom: 3px solid transparent; }
+  nav a:hover { color: #fff; border-color: rgba(255, 255, 255, .5); }
+  nav a[aria-current] { font-weight: 700; border-color: var(--amarelo); }
+  nav a:focus-visible { outline-color: var(--amarelo); outline-offset: -4px; }
+</style>

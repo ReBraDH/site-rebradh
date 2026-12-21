@@ -1,0 +1,30 @@
+{
+  "name": "site-rebradh",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site oficial da Rede Brasileira de Pesquisa Jurídica em Direitos Humanos (ReBraDH)",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node scripts/copiar-painel.mjs && astro dev",
+    "build": "node scripts/copiar-painel.mjs && astro check && astro build",
+    "preview": "astro preview",
+    "painel": "decap-server"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/montserrat": "^5.3.1",
+    "astro": "^7.5.3",
+    "decap-cms": "^3.20.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "decap-server": "^3.12.1",
+    "typescript": "^6.0.3"
+  }
+}

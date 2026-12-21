@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import LinhaEvento from '../components/LinhaEvento.astro';
+import Provisorio from '../components/Provisorio.astro';
+import { cor, eventosFuturos, eventosRealizados, seminarios, site, textoPagina, type Evento } from '../lib/rede';
+const { nome, introducao } = await textoPagina('eventos');
+const ciclos = new Map<string, Evento[]>();
+for (const e of eventosRealizados) {
+  const ciclo = e.ciclo ?? 'Outros eventos da Rede';
+  ciclos.set(ciclo, [...(ciclos.get(ciclo) ?? []), e]);
+}
+---
+<Base titulo={nome} descricao={introducao}>
+  <Abertura pagina="eventos" />
+  <section class="faixa proximos">
+    {eventosFuturos.length > 0 ? (
+      <div class="coluna"><span class="olho">Próximos eventos</span>{eventosFuturos.map((e, i) => <LinhaEvento evento={e} indice={i} futuro />)}</div>
+    ) : (
+      <div class="vazio entre">
+        <div class="coluna"><span class="olho">Próximos eventos</span><span class="serifa">Nenhum evento agendado no momento</span><span class="miudo">Quando houver, aparece aqui com data, local e link de inscrição.</span></div>
+        <a href={site.instagram}>Avisos no Instagram {site.instagram_nome}</a>
+      </div>
+    )}
+  </section>
+  <section class="faixa coluna realizados">
+    {[...ciclos].map(([ciclo, lista], i) => (
+      <div class="coluna ciclo">
+        <div class="entre"><div class="coluna cabeca"><span class="olho">Eventos realizados</span><h2>{ciclo}</h2></div>{i === 0 && <a href={site.youtube}>Todas as gravações no YouTube</a>}</div>
+        <div>{lista.map((e, j) => <LinhaEvento evento={e} indice={j} />)}</div>
+      </div>
+    ))}
+  </section>
+  {seminarios.length > 0 && (
+    <section class="lilas">
+      <div class="faixa coluna seminarios">
+        <div class="coluna cabeca"><span class="olho">Eventos realizados</span><h2>Seminários Nacionais de Pesquisa Jurídica em Direitos Humanos</h2>
+          <p class="apoio">O principal encontro da Rede, que reúne os programas membros para apresentar pesquisas e definir a agenda comum.</p></div>
+        <div class="grade">
+          {seminarios.map((s, i) => (
+            <article class="coluna" style={`--c:${cor(i)}`}>
+              <span class="numero">{s.numero}</span><h3>{s.titulo}</h3><span class="quando">{s.quando} · {s.local}</span>{s.descricao && <p class="miudo">{s.descricao}</p>}
+            </article>
+          ))}
+        </div>
+        {seminarios.some((s) => s.provisorio) && <p class="miudo">Datas e locais entre colchetes ainda serão completados. <Provisorio /></p>}
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  h2 { font-size: 40px; line-height: 1.15; }
+  .proximos { padding-block: 64px 24px; }
+  .proximos > .coluna { gap: 16px; }
+  .vazio { background: #fff; border: 1px dashed #b9b6c8; border-radius: 8px; padding: 28px 32px; align-items: center; }
+  .vazio .coluna { gap: 6px; }
+  .vazio .serifa { font-size: 24px; }
+  .entre > a { font-weight: 600; font-size: 15px; }
+  .realizados { padding-block: 48px 56px; gap: 48px; }
+  .ciclo { gap: 24px; }
+  .cabeca { gap: 10px; }
+  .cabeca p { max-width: 760px; }
+  .seminarios { padding-block: 72px 88px; gap: 28px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .grade article { background: #fff; border-radius: 10px; border-top: 6px solid var(--c); padding: 26px; gap: 10px; }
+  .numero { font-family: var(--serifa); font-size: 52px; font-weight: 700; line-height: 1; color: var(--c); }
+  h3 { font-size: 18px; line-height: 1.3; }
+  .quando { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--verde); }
+</style>

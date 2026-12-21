@@ -1,0 +1,39 @@
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Todo dia, à 0h10 de Brasília, para que eventos passados saiam de "Próximos eventos".
+    - cron: '10 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+        id: pages
+      - uses: withastro/action@v6
+        env:
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: publicacao

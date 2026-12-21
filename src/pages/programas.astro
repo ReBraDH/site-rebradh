@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import { chave, link, pesquisadores, programas, textoPagina } from '../lib/rede';
+const { nome, introducao } = await textoPagina('programas');
+const regioes = ['Todas', 'Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'];
+const lista = programas.map((p) => ({ ...p, id: chave(p.sigla), pessoas: pesquisadores(p.sigla) }));
+---
+<Base titulo={nome} descricao={introducao}>
+  <Abertura pagina="programas" />
+  <section class="faixa coluna membros">
+    <div class="entre topo">
+      <h2 id="titulo-lista" aria-live="polite">Programas membros</h2>
+      <div class="linha filtros" role="group" aria-label="Filtrar por região" hidden>
+        {regioes.map((r, i) => <button type="button" data-regiao={r} aria-pressed={i === 0 ? 'true' : 'false'}>{r}</button>)}
+      </div>
+    </div>
+    <div class="grade">
+      {lista.map((p) => (
+        <article id={p.sigla} data-programa={p.id} data-regiao={p.regiao}>
+          <div class="topo-cartao">
+            {p.logo ? <img src={link(p.logo)} alt={`Logo do programa da ${p.sigla}`} width="84" height="84" loading="lazy" /> : <div class="sem-imagem logo-vazio">Logo</div>}
+            <div class="coluna"><span class="sigla">{p.sigla}</span><span class="instituicao">{p.instituicao}</span></div>
+          </div>
+          <h3>{p.programa}</h3>
+          <div class="linha selos"><span>{p.nivel}</span><span class="cheio">{p.nota}</span></div>
+          <span class="local">{p.local} · Região {p.regiao}</span>
+          <div class="linha acoes">
+            {p.site && <a href={p.site}>Site da instituição ↗</a>}
+            <a class="abrir" href={`#pesquisadores-${p.id}`} data-abrir={p.id}>{p.pessoas.length === 1 ? '1 pesquisador(a)' : `${p.pessoas.length} pesquisadores`}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="faixa coluna equipes" id="pesquisadores">
+    {lista.map((p) => (
+      <div class="coluna equipe" id={`pesquisadores-${p.id}`} data-equipe={p.id} tabindex="-1">
+        <div class="entre"><h2>{p.sigla} · {p.programa}</h2><span>Pesquisadoras e pesquisadores e seus Grupos de Trabalho</span></div>
+        <ul>{p.pessoas.map((x) => <li><span>{x.nome}</span><span class="gts">{x.gts.map((n, i) => <>{i > 0 && ', '}<a href={link(`/grupos-de-trabalho/#gt-${n}`)}>GT {n}</a></>)}</span></li>)}</ul>
+        <span>Seu programa quer integrar a Rede? <a href={link('/contato/')}>Fale com a coordenação</a>.</span>
+      </div>
+    ))}
+  </section>
+</Base>
+<script>
+  const cartoes = document.querySelectorAll<HTMLElement>('[data-programa]');
+  const equipes = document.querySelectorAll<HTMLElement>('[data-equipe]');
+  const botoes = document.querySelectorAll<HTMLButtonElement>('button[data-regiao]');
+
+  const escolher = (id: string) => {
+    cartoes.forEach((c) => c.classList.toggle('escolhido', c.dataset.programa === id));
+    equipes.forEach((e) => (e.hidden = e.dataset.equipe !== id));
+  };
+  botoes.forEach((b) =>
+    b.addEventListener('click', () => {
+      const regiao = b.dataset.regiao!;
+      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cartoes.forEach((c) => (c.hidden = regiao !== 'Todas' && c.dataset.regiao !== regiao));
+      document.getElementById('titulo-lista')!.textContent = regiao === 'Todas' ? 'Programas membros' : `Programas da região ${regiao}`;
+    }),
+  );
+  document.querySelectorAll<HTMLElement>('[data-abrir]').forEach((a) =>
+    a.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      escolher(a.dataset.abrir!);
+      const alvo = document.getElementById(`pesquisadores-${a.dataset.abrir}`)!;
+      alvo.scrollIntoView();
+      alvo.focus({ preventScroll: true });
+    }),
+  );
+  // Aceita endereços como /programas/#UNESC e /programas/#pesquisadores-unesc
+  const doEndereco = () => {
+    const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const id = alvo?.dataset.programa ?? alvo?.dataset.equipe;
+    if (id) { escolher(id); alvo!.scrollIntoView(); }
+    return Boolean(id);
+  };
+  document.querySelector<HTMLElement>('.filtros')!.hidden = false;
+  if (!doEndereco() && cartoes[0]) escolher(cartoes[0].dataset.programa!);
+  window.addEventListener('hashchange', doEndereco);
+</script>
+<style>
+  .membros { padding-block: 56px 40px; gap: 24px; }
+  .topo { align-items: center; }
+  h2 { font-size: 34px; }
+  .filtros { gap: 8px; }
+  button { font: 600 15px var(--sans); padding: 10px 16px; border-radius: 999px; cursor: pointer; border: 1.5px solid var(--azul); background: none; color: var(--azul); }
+  button[aria-pressed='true'] { background: var(--azul); color: #fff; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 18px; }
+  article { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  article.escolhido { border-color: var(--rosa); box-shadow: 0 0 0 1px var(--rosa); }
+  .topo-cartao { display: flex; gap: 16px; align-items: center; }
+  .topo-cartao img, .logo-vazio { flex: 0 0 84px; width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 0 0 1px var(--linha); }
+  .topo-cartao .coluna { gap: 4px; min-width: 0; }
+  .sigla { font-family: var(--marca); font-weight: 800; font-size: 20px; }
+  .instituicao { font-size: 14px; color: var(--texto); line-height: 1.35; }
+  h3 { font-family: var(--serifa); font-size: 19px; font-weight: 600; line-height: 1.3; }
+  .selos { gap: 8px; }
+  .selos span { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 4px; border: 1.5px solid var(--azul); }
+  .selos .cheio { background: var(--azul); color: #fff; }
+  .local { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--verde); }
+  .acoes { gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid #eeedf3; }
+  .acoes a { font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 999px; border: 1.5px solid var(--azul); color: var(--azul); text-decoration: none; }
+  .acoes .abrir { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+  .acoes a:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .equipes { padding-block: 16px 96px; gap: 18px; }
+  .equipe { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 32px; gap: 18px; font-size: 14px; color: var(--texto); }
+  .equipe:focus { outline: none; }
+  .equipe h2 { font-size: 28px; color: var(--azul); }
+  .equipe .entre { align-items: baseline; gap: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 2px 28px; }
+  li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eeedf3; font-size: 15px; font-weight: 500; color: var(--azul); }
+  .gts { text-align: right; font-size: 12px; font-weight: 600; color: var(--roxo); }
+  .gts a { color: inherit; text-decoration: none; white-space: nowrap; }
+  .gts a:hover { text-decoration: underline; }
+</style>

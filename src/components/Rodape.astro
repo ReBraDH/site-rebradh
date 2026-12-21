@@ -1,0 +1,37 @@
+---
+import Faixas from './Faixas.astro';
+import Provisorio from './Provisorio.astro';
+import { MENU, link, site } from '../lib/rede';
+---
+<footer>
+  <Faixas />
+  <div class="faixa grade">
+    <div class="coluna"><span class="nome">REBRA<span style="color:#FF5A78">D</span><span style="color:#3CC4B6">H</span></span><p>Rede Brasileira de Pesquisa Jurídica em Direitos Humanos. Desde setembro de 2019, presente nas 5 regiões do Brasil.</p></div>
+    <nav class="coluna menu" aria-label="Rodapé"><span class="titulo">Navegação</span>{MENU.map((m) => <a href={link(m.href)}>{m.rotulo}</a>)}</nav>
+    <div class="coluna"><span class="titulo">Acompanhe</span>
+      <a href={site.youtube}>YouTube: {site.youtube_nome}</a>
+      <a href={site.instagram}>Instagram: {site.instagram_nome}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {site.mastodon && <a href={site.mastodon}>{site.mastodon_nome} {site.mastodon_provisorio && <Provisorio />}</a>}
+    </div>
+    <div class="coluna"><span class="titulo">Internet livre</span>
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">Licença Creative Commons BY 4.0</a>
+      <a href="https://github.com/rebradh/site-rebradh">Código aberto no GitHub</a>
+      <span class="suave">Este site não usa rastreadores nem cookies de publicidade.</span></div>
+  </div>
+  <div class="faixa final"><span>Conteúdo sob licença CC BY 4.0, salvo indicação em contrário.</span><span>Feito com Astro · hospedado no GitHub Pages</span></div>
+</footer>
+<style>
+  footer { background: var(--azul); color: #fff; font-size: 15px; }
+  .grade { padding-block: 64px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
+  .grade > * { gap: 10px; }
+  .grade > :first-child { gap: 14px; }
+  p { line-height: 1.5; opacity: .9; }
+  .suave { opacity: .9; }
+  .nome { font-family: var(--marca); font-size: 30px; font-weight: 800; letter-spacing: .02em; }
+  .titulo { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--amarelo); font-weight: 700; }
+  a { color: #fff; }
+  a:hover { color: var(--amarelo); }
+  .menu a { text-decoration: none; }
+  .final { padding-block: 20px 32px; border-top: 1px solid rgba(255, 255, 255, .2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; opacity: .85; }
+</style>

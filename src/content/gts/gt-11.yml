@@ -1,0 +1,94 @@
+numero: 11
+titulo: "Direito Ambiental, Natureza e Crises Climáticas"
+descricao: "Este GT aborda os desafios ecológicos e climáticos contemporâneos sob a perspectiva dos Direitos Humanos, da sustentabilidade e dos direitos da natureza, promovendo o diálogo entre justiça ambiental e justiça climática."
+ementa:
+  - "Direito Ambiental e Sustentabilidade"
+  - "Crises Climáticas e Desastres Ambientais"
+  - "Litigância Climática e Resiliência Comunitária"
+  - "Direitos da Natureza e dos Animais"
+  - "Agenda 2030 e Transição Ecológica Justa"
+membros:
+  - nome: "Claudio José Franzolin"
+    programas:
+      - "PUC-Campinas"
+  - nome: "Livia Gaigher B. Campello"
+    programas:
+      - "UFMS"
+  - nome: "Josué Mastrodi Neto"
+    programas:
+      - "PUC-Campinas"
+  - nome: "Daniel Ribeiro Préve"
+    programas:
+      - "UNESC"
+  - nome: "Antonio Carlos Wolkmer"
+    programas:
+      - "UNESC"
+  - nome: "Karine Gonçalves Carneiro"
+    programas:
+      - "UFOP"
+  - nome: "Natália de Souza Lisbôa"
+    programas:
+      - "UFOP"
+  - nome: "Tatiana Ribeiro De Souza"
+    programas:
+      - "UFOP"
+  - nome: "Clóvis Eduardo M. da Silveira"
+    programas:
+      - "UCS"
+  - nome: "Talissa Truccolo Reato"
+    programas:
+      - "UCS"
+  - nome: "Daniel Rubens Cenci"
+    programas:
+      - "UNIJUÍ"
+  - nome: "Anna Paula Bagetti Zeifert"
+    programas:
+      - "UNIJUÍ"
+  - nome: "Sidney Cesar Silva Guerra"
+    programas:
+      - "UFRJ"
+  - nome: "Luciana Costa da Fonseca"
+    programas:
+      - "CESUPA"
+  - nome: "Jose Heder Benatti"
+    programas:
+      - "UFPA"
+  - nome: "Lise Tupiassu"
+    programas:
+      - "UFPA"
+  - nome: "Eliane Moreira"
+    programas:
+      - "UFPA"
+  - nome: "João Daniel Sá"
+    programas:
+      - "UFPA"
+  - nome: "Diego Moura de Araújo"
+    programas:
+      - "UNIFAP"
+  - nome: "Maria Méndez Rocasolano"
+    programas:
+      - "UNIRIO"
+  - nome: "Vanessa Terrade"
+    programas:
+      - "UNIRIO"
+  - nome: "Fernanda Henrique C. Alcântara"
+    programas:
+      - "UNIRIO"
+  - nome: "Kátia Ragnini Scherer"
+    programas:
+      - "FURB"
+  - nome: "Milena Petters Melo"
+    programas:
+      - "FURB"
+  - nome: "Nicolau Cardoso Neto"
+    programas:
+      - "FURB"
+  - nome: "Dimas Pereira Duarte Júnior"
+    programas:
+      - "UNIT"
+  - nome: "Henrique Ribeiro Cardoso"
+    programas:
+      - "UNIT"
+  - nome: "Luis Antonio Monteiro de Brito"
+    programas:
+      - "CESUPA"
