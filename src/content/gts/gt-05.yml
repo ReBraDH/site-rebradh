@@ -72,10 +72,12 @@ membros:
     tratamento: "Prof. Dr."
     programas:
       - "UNIT"
-  - nome: "Higor Freitas"
+  - nome: "Higor Neves de Freitas"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Juliana Paganini"
+    tratamento: "Profa. Dra."
     programas:
       - "UNESC"
   - nome: "Edna Raquel Rodrigues Santos Hogemann"

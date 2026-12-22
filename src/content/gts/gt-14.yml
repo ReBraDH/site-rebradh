@@ -14,7 +14,8 @@ membros:
     tratamento: "Prof. Dr."
     programas:
       - "UNESC"
-  - nome: "Higor Freitas"
+  - nome: "Higor Neves de Freitas"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Helena Cristina Guimarães Queiroz Simões"
@@ -50,6 +51,7 @@ membros:
     programas:
       - "UFRJ"
   - nome: "Juliana Paganini"
+    tratamento: "Profa. Dra."
     programas:
       - "UNESC"
   - nome: "Johana Cabral"
