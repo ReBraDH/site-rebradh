@@ -164,7 +164,7 @@ collections:
       - { name: local, label: Cidade/UF, widget: string }
       - { name: regiao, label: Região, widget: select, options: [Norte, Nordeste, Centro-Oeste, Sudeste, Sul] }
       - { name: logo, label: Logo, widget: image, required: false, hint: 'Imagem deitada na proporção 3 por 2 (por exemplo, 600 x 400), com fundo branco e a logo inteira.' }
-      - { name: site, label: Site, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - { name: site, label: Site do programa, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
       - *ordem
 
   - name: gts

@@ -26,7 +26,7 @@ const lista = programas.map((p) => ({ ...p, id: chave(p.sigla), pessoas: pesquis
           <div class="linha selos"><span>{p.nivel}</span><span class="cheio">{p.nota}</span></div>
           <span class="local">{p.local} · Região {p.regiao}</span>
           <div class="linha acoes">
-            {p.site && <a href={p.site}>Site da instituição ↗</a>}
+            {p.site && <a href={p.site} target="_blank" rel="noopener" aria-label={`Site do programa da ${p.sigla}`}>Site do programa ↗</a>}
             <a class="abrir" href={`#pesquisadores-${p.id}`} data-abrir={p.id}>{p.pessoas.length === 1 ? '1 pesquisador(a)' : `${p.pessoas.length} pesquisadores`}</a>
           </div>
         </article>
