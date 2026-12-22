@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Destaques from '../components/Destaques.astro';
 import Faixas from '../components/Faixas.astro';
 import { cor, dataCurta, eventosRealizados, gts, link, programas, site, textoPagina, totalRegioes } from '../lib/rede';
 
@@ -49,6 +50,8 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
     <Faixas />
     <div class="faixa">{numeros.map(([n, t]) => <div class="coluna"><strong>{n}</strong><span>{t}</span></div>)}</div>
   </section>
+
+  <Destaques />
 
   <section class="faixa coluna gts">
     <div class="entre">

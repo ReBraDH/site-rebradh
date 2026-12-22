@@ -49,7 +49,7 @@ collections:
       - { name: imagem_alt, label: Descrição da imagem, widget: string, required: false, hint: Descreva a imagem para quem usa leitor de tela. }
       - { name: destaque, label: Mostrar em destaque, widget: boolean, default: false, required: false, hint: 'Só uma notícia aparece em destaque: a mais recente entre as marcadas.' }
       - &ordem { name: ordem, label: Ordem, widget: number, value_type: int, default: 100, required: false, hint: Números menores aparecem primeiro. }
-      - &provisorio { name: provisorio, label: Texto provisório, widget: boolean, default: false, required: false, hint: Mostra o selo amarelo PROVISÓRIO. Desligue quando o texto estiver pronto. }
+      - &provisorio { name: provisorio, label: Texto provisório, widget: boolean, default: false, required: false, hint: Mostra o selo amarelo PROVISÓRIO. Desligue quando o texto estiver pronto. Notícia provisória não passa na página inicial. }
       - &publicado { name: publicado, label: Visível no site, widget: boolean, default: true, required: false, hint: Desligue para esconder sem apagar. }
       - { name: body, label: Texto completo, widget: markdown }
 
