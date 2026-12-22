@@ -1,5 +1,5 @@
 ---
-titulo: "Livro da Rede reúne pesquisas sobre direitos humanos e está disponível gratuitamente"
+titulo: "Livro da ReBraDH reúne pesquisas sobre direitos humanos e está disponível gratuitamente"
 categoria: Publicação
 data: 2026-12-21
 resumo: "“Direitos humanos: reflexões contemporâneas, volume 1” traz nove capítulos sobre vulnerabilidades sociais, Estado e democracia e políticas públicas de segurança."
