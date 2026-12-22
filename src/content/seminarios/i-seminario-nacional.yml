@@ -1,8 +1,8 @@
 numero: "I"
 titulo: "I Seminário Nacional"
-quando: "[ano]"
-local: "[Local]"
-descricao: ""
+quando: "2022"
+local: "Virtual"
+descricao: "Coorganizado pelo PPGD/UNESC."
 ordem: 4
-provisorio: true
+provisorio: false
 publicado: true

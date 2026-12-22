@@ -1,0 +1,17 @@
+---
+import { link, livros } from '../lib/rede';
+interface Props { livro: (typeof livros)[number] }
+const { titulo, capa, pdf } = Astro.props.livro;
+// Com PDF, a capa vira link; sem PDF, é só a imagem.
+const Moldura = pdf ? 'a' : 'div';
+const atributos = pdf ? { href: pdf, target: '_blank', rel: 'noopener', 'aria-label': `Abrir o PDF do livro ${titulo}` } : {};
+---
+<Moldura class="capa" {...atributos}>
+  {capa ? <img src={link(capa)} alt={`Capa do livro ${titulo}`} loading="lazy" /> : <span class="sem-imagem">Capa do livro</span>}
+</Moldura>
+<style>
+  .capa { flex: 0 0 150px; width: 150px; height: 210px; border-radius: 4px; overflow: hidden; display: block; }
+  img, span { width: 100%; height: 100%; object-fit: contain; display: flex; font-size: 13px; }
+  a img { transition: transform .15s; }
+  a:hover img { transform: scale(1.03); }
+</style>

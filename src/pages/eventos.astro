@@ -40,6 +40,7 @@ for (const e of eventosRealizados) {
           {seminarios.map((s, i) => (
             <article class="coluna" style={`--c:${cor(i)}`}>
               <span class="numero">{s.numero}</span><h3>{s.titulo}</h3><span class="quando">{s.quando} · {s.local}</span>{s.descricao && <p class="miudo">{s.descricao}</p>}
+              {s.link && <a href={s.link} target="_blank" rel="noopener" aria-label={`Página do ${s.titulo}`}>Página do evento →</a>}
             </article>
           ))}
         </div>
@@ -65,5 +66,6 @@ for (const e of eventosRealizados) {
   .grade article { background: #fff; border-radius: 10px; border-top: 6px solid var(--c); padding: 26px; gap: 10px; }
   .numero { font-family: var(--serifa); font-size: 52px; font-weight: 700; line-height: 1; color: var(--c); }
   h3 { font-size: 18px; line-height: 1.3; }
+  .grade a { font-size: 15px; font-weight: 600; margin-top: auto; }
   .quando { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--verde); }
 </style>

@@ -54,6 +54,7 @@ const seminarios = defineCollection({
     quando: z.string(),
     local: z.string(),
     descricao: texto,
+    link: url,
     ordem,
     provisorio,
     publicado,

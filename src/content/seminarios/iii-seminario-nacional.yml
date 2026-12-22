@@ -1,8 +1,8 @@
 numero: "III"
 titulo: "III Seminário Nacional"
-quando: "[ano]"
-local: "[Local]"
-descricao: ""
+quando: "2025"
+local: "PUC-Campinas, Campinas/SP"
+descricao: "Coorganizado pelo PPGD/PUC-Campinas."
 ordem: 2
-provisorio: true
+provisorio: false
 publicado: true

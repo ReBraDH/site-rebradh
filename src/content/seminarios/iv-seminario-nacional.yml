@@ -1,8 +1,9 @@
 numero: "IV"
 titulo: "IV Seminário Nacional"
-quando: "2025"
-local: "[Local]"
-descricao: "Edição mais recente do seminário nacional da Rede."
+quando: "16 e 17 set 2026"
+local: "UNESC, Criciúma/SC"
+descricao: "Edição mais recente, em formato híbrido, com painéis e a reunião plenária da Rede."
+link: "https://doity.com.br/viii-seminario-internacional-em-direitos-humanos-e-sociedade"
 ordem: 1
-provisorio: true
+provisorio: false
 publicado: true

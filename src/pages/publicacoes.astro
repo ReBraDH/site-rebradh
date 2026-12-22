@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Abertura from '../components/Abertura.astro';
 import Provisorio from '../components/Provisorio.astro';
+import Capa from '../components/Capa.astro';
 import { cor, dossies, link, livros, textoPagina } from '../lib/rede';
 const { nome, introducao } = await textoPagina('publicacoes');
 // Se tudo na lista é provisório, o selo fica no título da seção; senão, em cada item.
@@ -22,13 +23,13 @@ const juntar = (...t: (string | undefined | false)[]) => t.filter(Boolean).join(
       <div class="linha lista">
         {livros.map((l) => (
           <article class="cartao linha">
-            {l.capa ? <img class="capa" src={link(l.capa)} alt={`Capa do livro ${l.titulo}`} loading="lazy" /> : <div class="capa sem-imagem">Capa do livro</div>}
+            <Capa livro={l} />
             <div class="coluna dados">
               <span class="rotulo">Livro · {l.ano}</span>
               <h3>{l.titulo} {l.provisorio && !livrosProvisorios && <Provisorio />}</h3>
               <span class="miudo">{juntar(`Organização: ${l.organizacao}`, l.editora)}</span>
               <span class="miudo">{juntar(l.isbn && `ISBN ${l.isbn}`, l.doi && `DOI ${l.doi}`)}</span>
-              <div class="linha links">{l.pdf && <a href={l.pdf}>Baixar PDF gratuito</a>}{l.citar && <a href={l.citar}>Como citar</a>}</div>
+              <div class="linha links">{l.pdf && <a href={l.pdf} target="_blank" rel="noopener">Baixar PDF gratuito</a>}{l.citar && <a href={l.citar}>Como citar</a>}</div>
             </div>
           </article>
         ))}
@@ -74,7 +75,6 @@ const juntar = (...t: (string | undefined | false)[]) => t.filter(Boolean).join(
   .cabeca { gap: 10px; }
   .lista { gap: 20px; }
   .livros article { flex: 1 1 min(440px, 100%); min-width: 0; gap: 24px; padding: 28px; }
-  .capa { flex: 0 0 150px; width: 150px; height: 210px; border-radius: 4px; object-fit: contain; font-size: 13px; padding: 0; }
   .dados { flex: 1 1 220px; min-width: 0; gap: 10px; }
   .dados h3 { font-size: 24px; }
   .miudo { line-height: 1.25; }
