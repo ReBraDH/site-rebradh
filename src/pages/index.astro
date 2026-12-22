@@ -27,22 +27,7 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
         <p>{introducao}</p>
         <div class="linha botoes"><a class="botao" href={link('/a-rede/')}>Conheça a Rede <span aria-hidden="true">→</span></a><a class="botao contorno" href={site.youtube}>Assista no YouTube</a></div>
       </div>
-      {ultimo && (
-        <div class="video">
-          <a href={ultimo.gravacao ?? link('/eventos/')}>
-            <div class="tela">
-              <img src={link('/img/simbolo-rebradh.webp')} alt="" width="500" height="365" />
-              <span class="tocar"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff" /></svg></span>
-              <span class="selo">{[ultimo.etapa, dataCurta(ultimo.data)].filter(Boolean).join(' · ')}</span>
-            </div>
-            <div class="coluna legenda">
-              <span class="rotulo">{['Último evento', ultimo.ciclo].filter(Boolean).join(' · ')}</span>
-              <span class="serifa titulo">{ultimo.titulo}</span>
-              <span class="ver">{ultimo.gravacao ? 'Assistir no YouTube →' : 'Ver eventos →'}</span>
-            </div>
-          </a>
-        </div>
-      )}
+      <div class="painel"><Destaques /></div>
     </div>
   </section>
 
@@ -50,8 +35,6 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
     <Faixas />
     <div class="faixa">{numeros.map(([n, t]) => <div class="coluna"><strong>{n}</strong><span>{t}</span></div>)}</div>
   </section>
-
-  <Destaques />
 
   <section class="faixa coluna gts">
     <div class="entre">
@@ -100,14 +83,7 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
   .chamada p { font-size: 20px; line-height: 1.6; max-width: 580px; color: var(--texto); }
   .botoes { gap: 14px; }
   .chamada .botoes { margin-top: 6px; }
-  .video { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
-  .video a { width: 100%; max-width: 500px; text-decoration: none; color: var(--azul); background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px rgba(22, 25, 74, .12); }
-  .tela { position: relative; aspect-ratio: 16 / 9; background: var(--azul); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .tela img { position: absolute; right: -30px; bottom: -40px; width: 260px; height: auto; opacity: .35; }
-  .tocar { position: relative; width: 76px; height: 76px; border-radius: 50%; background: var(--rosa); display: flex; align-items: center; justify-content: center; }
-  .selo { position: absolute; left: 16px; top: 16px; background: var(--amarelo); font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 4px 10px; border-radius: 3px; text-transform: uppercase; }
-  .legenda { padding: 22px 24px; gap: 8px; }
-  .legenda .rotulo { letter-spacing: .1em; }
+  .painel { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
   .titulo { font-size: 22px; line-height: 1.25; }
   .ver { font-size: 15px; font-weight: 600; color: var(--rosa); }
 

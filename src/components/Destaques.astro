@@ -1,16 +1,17 @@
 ---
-import { cor, dataCurta, eventosFuturos, eventosRealizados, link, noticias, seminarios } from '../lib/rede';
+import { dataCurta, eventosFuturos, eventosRealizados, link, noticias, seminarios } from '../lib/rede';
 
-interface Destaque { rotulo: string; quando?: string; titulo: string; resumo?: string; href: string; acao: string; imagem?: string; alt?: string; marca?: string }
+interface Destaque { rotulo: string; selo?: string; titulo: string; href: string; acao: string; imagem?: string; alt?: string; marca?: string }
+const junta = (...t: (string | undefined)[]) => t.filter(Boolean).join(' · ');
 
 // Primeiro o próximo evento e as notícias prontas (as marcadas como provisórias ficam de fora).
 const itens: Destaque[] = [
   ...eventosFuturos.slice(0, 1).map((e) => ({
-    rotulo: 'Próximo evento', quando: dataCurta(e.data), titulo: e.titulo, resumo: e.descricao,
+    rotulo: junta('Próximo evento', e.ciclo), selo: junta(e.etapa, dataCurta(e.data)), titulo: e.titulo,
     href: e.inscricao ?? link('/eventos/'), acao: e.inscricao ? 'Fazer inscrição' : 'Ver eventos', marca: dataCurta(e.data).slice(0, 5),
   })),
   ...noticias.filter((n) => !n.data.provisorio).slice(0, 5).map(({ id, data: n }) => ({
-    rotulo: n.categoria, quando: n.data && dataCurta(n.data), titulo: n.titulo, resumo: n.resumo,
+    rotulo: n.categoria, selo: n.data && dataCurta(n.data), titulo: n.titulo,
     href: link(`/noticias/${id}/`), acao: 'Ler a notícia', imagem: n.imagem, alt: n.imagem_alt,
   })),
 ];
@@ -19,38 +20,34 @@ const seminario = seminarios.find((s) => !s.provisorio);
 const evento = eventosRealizados[0];
 if (seminario && itens.length < 3)
   itens.push({
-    rotulo: 'Seminário Nacional', quando: `${seminario.quando} · ${seminario.local}`, titulo: `${seminario.titulo} de Pesquisa Jurídica em Direitos Humanos`,
-    resumo: seminario.descricao, href: seminario.link ?? link('/eventos/'), acao: seminario.link ? 'Página do evento' : 'Ver eventos', marca: seminario.numero,
+    rotulo: junta('Seminário Nacional', seminario.local), selo: seminario.quando, titulo: `${seminario.titulo} de Pesquisa Jurídica em Direitos Humanos`,
+    href: seminario.link ?? link('/eventos/'), acao: seminario.link ? 'Página do evento' : 'Ver eventos', marca: seminario.numero,
   });
 if (evento && itens.length < 3)
   itens.push({
-    rotulo: evento.ciclo ?? 'Evento realizado', quando: dataCurta(evento.data), titulo: evento.titulo, resumo: evento.descricao,
-    href: evento.gravacao ?? link('/eventos/'), acao: evento.gravacao ? 'Assistir no YouTube' : 'Ver eventos', marca: evento.etapa ?? dataCurta(evento.data).slice(0, 5),
+    rotulo: junta('Último evento', evento.ciclo), selo: junta(evento.etapa, dataCurta(evento.data)), titulo: evento.titulo,
+    href: evento.gravacao ?? link('/eventos/'), acao: evento.gravacao ? 'Assistir no YouTube' : 'Ver eventos',
   });
 const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', rel: 'noopener' } : {});
 ---
 {itens.length > 0 && (
-  <section class="faixa coluna destaques" aria-roledescription="carrossel" aria-label="Notícias e destaques">
-    <div class="entre">
-      <div class="coluna cabeca"><span class="olho">Notícias</span><h2>O que acontece na Rede</h2></div>
-      <a class="botao contorno" href={link('/noticias/')}>Ver todas as notícias</a>
-    </div>
+  <section class="destaques" aria-roledescription="carrossel" aria-label="Notícias e destaques">
     <div class="trilho" tabindex="-1">
       {itens.map((d, i) => (
-        <article class="quadro" role="group" aria-roledescription="quadro" aria-label={`${i + 1} de ${itens.length}`} style={`--c:${cor(i)}`}>
-          <div class="figura">
-            {d.imagem ? <img src={link(d.imagem)} alt={d.alt ?? ''} loading="lazy" /> : (
-              <div class="arte" aria-hidden="true"><img src={link('/img/simbolo-rebradh.webp')} alt="" width="500" height="365" loading="lazy" /><span class="serifa">{d.marca}</span></div>
-            )}
-          </div>
-          <div class="coluna texto">
-            <span class="rotulo">{d.rotulo}</span>
-            <h3 class="serifa">{d.titulo}</h3>
-            {d.quando && <span class="quando">{d.quando}</span>}
-            {d.resumo && <p class="apoio">{d.resumo}</p>}
-            <a href={d.href} {...externo(d.href)} aria-label={`${d.acao}: ${d.titulo}`}>{d.acao} →</a>
-          </div>
-        </article>
+        <div class="quadro" role="group" aria-roledescription="quadro" aria-label={`${i + 1} de ${itens.length}`}>
+          <a href={d.href} {...externo(d.href)}>
+            <div class="tela">
+              {d.imagem ? <img class="foto" src={link(d.imagem)} alt={d.alt ?? ''} /> : (
+                <>
+                  <img class="simbolo" src={link('/img/simbolo-rebradh.webp')} alt="" width="500" height="365" />
+                  {d.marca ? <span class="serifa marca" aria-hidden="true">{d.marca}</span> : <span class="tocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" /></svg></span>}
+                </>
+              )}
+              {d.selo && <span class="selo">{d.selo}</span>}
+            </div>
+            <div class="coluna legenda"><span class="rotulo">{d.rotulo}</span><span class="serifa titulo">{d.titulo}</span><span class="ver">{d.acao} →</span></div>
+          </a>
+        </div>
       ))}
     </div>
     {itens.length > 1 && (
@@ -92,6 +89,7 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
 
     // A barrinha do quadro atual marca o tempo; quando enche, passa para o próximo.
     // Com o mouse em cima, foco no teclado ou fora da tela, o CSS congela a barrinha.
+    // Os botões ficam ocultos e só aparecem para quem navega pelo teclado.
     controles.addEventListener('animationend', () => ir(atual + 1));
     marcas.forEach((m, i) => m.addEventListener('click', () => ir(i)));
     secao.querySelectorAll<HTMLElement>('[data-passo]').forEach((b) => b.addEventListener('click', () => ir(atual + Number(b.dataset.passo))));
@@ -112,58 +110,48 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
   }
 </script>
 <style>
-  .destaques { padding-block: 80px 0; gap: 28px; }
-  .cabeca { gap: 12px; }
-  h2 { font-size: 44px; line-height: 1.1; }
-  .trilho { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; }
+  .destaques { position: relative; width: 100%; max-width: 500px; background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px rgba(22, 25, 74, .12); }
+  .trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .trilho::-webkit-scrollbar { display: none; }
-  .quadro { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: #fff; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; }
-  .figura { position: relative; overflow: hidden; min-height: 420px; }
-  .figura > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .arte { display: flex; align-items: center; padding: 40px; background: var(--c); color: #fff; }
-  .arte img { position: absolute; right: -8%; bottom: -14%; width: 74%; height: auto; max-width: none; opacity: .28; filter: brightness(0) invert(1); }
-  .arte span { position: relative; font-size: clamp(48px, 9vw, 120px); line-height: 1; }
-  .texto { justify-content: center; gap: 14px; padding: 36px 44px; }
-  .rotulo, .texto a { color: var(--c); }
-  h3 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.18; }
-  .quando { font-size: 15px; font-weight: 600; color: var(--texto); }
-  .texto a { font-weight: 600; font-size: 16px; }
-  .texto a:hover { color: var(--azul); }
+  .quadro { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .quadro a { display: block; height: 100%; text-decoration: none; color: var(--azul); }
+  .quadro a:focus-visible { outline-offset: -3px; }
+  .tela { position: relative; aspect-ratio: 16 / 9; background: var(--azul); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .foto { width: 100%; height: 100%; object-fit: cover; }
+  .simbolo { position: absolute; right: -30px; bottom: -40px; width: 260px; height: auto; opacity: .35; }
+  .marca { position: relative; color: #fff; font-size: 96px; line-height: 1; }
+  .tocar { position: relative; width: 76px; height: 76px; border-radius: 50%; background: var(--rosa); display: flex; align-items: center; justify-content: center; }
+  .tocar svg { width: 30px; height: 30px; fill: #fff; }
+  .selo { position: absolute; left: 16px; top: 16px; background: var(--amarelo); font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 4px 10px; border-radius: 3px; text-transform: uppercase; }
+  .legenda { padding: 22px 24px; gap: 8px; }
+  .rotulo { letter-spacing: .1em; }
+  .titulo { font-size: 22px; line-height: 1.25; }
+  .ver { font-size: 15px; font-weight: 600; color: var(--rosa); }
 
-  .controles { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .controles { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; background: #fff; opacity: 0; pointer-events: none; }
+  .controles:has(:focus-visible) { opacity: 1; pointer-events: auto; }
   .controles button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--azul); }
-  .controles .seta { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--azul); display: grid; place-items: center; }
-  .controles .seta:hover { background: var(--azul); color: #fff; }
-  svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .controles .seta { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--azul); display: grid; place-items: center; }
+  .controles svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .t, .parado .p { display: none; }
   .parado .t { display: inline; }
   .marcas { display: flex; gap: 8px; }
-  .marcas button { padding: 18px 0; }
-  .marcas span { display: block; width: 44px; height: 6px; border-radius: 3px; background: #cbc8d8; overflow: hidden; }
+  .marcas button { padding: 16px 0; }
+  .marcas span { display: block; width: 32px; height: 6px; border-radius: 3px; background: #cbc8d8; overflow: hidden; }
   .marcas i { display: block; height: 100%; background: var(--rosa); transform: scaleX(0); transform-origin: left; }
   .marcas [aria-current] i { transform: scaleX(1); }
 
   @media (prefers-reduced-motion: no-preference) {
-    .marcas [aria-current] i { animation: encher 7s linear forwards; }
-    .parado .marcas i, .fora .marcas i, .destaques:has(.trilho:hover) .marcas i, .destaques:has(:focus-visible) .marcas i { animation-play-state: paused !important; }
-    .figura > * { transition: transform 7s ease-out; }
-    .ativo .figura > * { transform: scale(1.06); }
-    .quadro .texto > * { transition: opacity .6s ease, transform .6s ease; }
-    .destaques:has(.ativo) .quadro:not(.ativo) .texto > * { opacity: 0; transform: translateY(18px); }
-    .ativo .texto > :nth-child(2) { transition-delay: .08s; }
-    .ativo .texto > :nth-child(3) { transition-delay: .16s; }
-    .ativo .texto > :nth-child(4) { transition-delay: .24s; }
-    .ativo .texto > :nth-child(5) { transition-delay: .32s; }
+    .marcas [aria-current] i { animation: encher 6s linear forwards; }
+    .parado .marcas i, .fora .marcas i, .destaques:hover .marcas i, .destaques:has(:focus-visible) .marcas i { animation-play-state: paused !important; }
+    .foto, .simbolo { transition: transform 6s ease-out; }
+    .ativo .foto { transform: scale(1.06); }
+    .ativo .simbolo { transform: scale(1.12) rotate(-3deg); }
+    .legenda > * { transition: opacity .6s ease, transform .6s ease; }
+    .destaques:has(.ativo) .quadro:not(.ativo) .legenda > * { opacity: 0; transform: translateY(14px); }
+    .ativo .titulo { transition-delay: .1s; }
+    .ativo .ver { transition-delay: .2s; }
   }
   @media (prefers-reduced-motion: reduce) { .pausa { display: none !important; } }
   @keyframes encher { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-  @media (max-width: 760px) {
-    .destaques { padding-top: 56px; }
-    h2 { font-size: 34px; }
-    .quadro { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-    .figura { min-height: 0; aspect-ratio: 16 / 10; }
-    .texto { padding: 24px; justify-content: flex-start; }
-    .marcas span { width: 28px; }
-  }
 </style>
