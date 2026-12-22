@@ -86,6 +86,7 @@ export function membrosPorPrograma(gt: (typeof gts)[number]) {
     grupos: [...grupos]
       .map(([sigla, nomes]) => ({
         sigla,
+        rotulo: `${programas.find((p) => p.sigla === sigla)?.sigla_programa ?? 'PPGD'}/${sigla}`,
         nomes: [...nomes.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
         logo: programas.find((p) => p.sigla === sigla)?.logo,
       }))

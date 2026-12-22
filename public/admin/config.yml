@@ -156,7 +156,8 @@ collections:
     summary: '{{sigla}} · {{local}}'
     editor: { preview: false }
     fields:
-      - { name: sigla, label: Sigla, widget: string, hint: Os GTs usam a sigla para achar o programa. Se mudar aqui, refaça a escolha nos GTs. }
+      - { name: sigla, label: Sigla da instituição, widget: string, hint: Os GTs usam a sigla para achar o programa. Se mudar aqui, refaça a escolha nos GTs. }
+      - { name: sigla_programa, label: Sigla do programa, widget: string, default: PPGD, required: false, hint: 'Nos GTs aparece junto da instituição, como em PPGD/UNESC.' }
       - { name: instituicao, label: Instituição, widget: string }
       - { name: programa, label: Nome do programa, widget: string }
       - { name: nivel, label: Nível, widget: select, options: [Mestrado, Doutorado, Mestrado e Doutorado] }

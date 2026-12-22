@@ -99,6 +99,7 @@ const programas = defineCollection({
   loader: yml('programas'),
   schema: z.object({
     sigla: z.string(),
+    sigla_programa: z.preprocess(vazio, z.string().default('PPGD')),
     instituicao: z.string(),
     programa: z.string(),
     nivel: z.string(),
