@@ -71,18 +71,6 @@ export async function textoPagina(id: string) {
   return { ...pagina.data, titulo: trocar(pagina.data.titulo), introducao: trocar(pagina.data.introducao) };
 }
 
-/** Pesquisadores de um programa e os GTs de que participam, a partir das listas de membros dos GTs. */
-export function pesquisadores(sigla: string) {
-  const pessoas = new Map<string, { nome: string; gts: number[] }>();
-  for (const gt of gts)
-    for (const m of gt.membros.filter((m) => m.programas.includes(sigla))) {
-      const p = pessoas.get(chave(m.nome)) ?? { nome: m.nome, gts: [] };
-      if (!p.gts.includes(gt.numero)) p.gts.push(gt.numero);
-      pessoas.set(chave(m.nome), p);
-    }
-  return [...pessoas.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-}
-
 /** Membros de um GT agrupados por programa, sem nomes repetidos. */
 export function membrosPorPrograma(gt: (typeof gts)[number]) {
   const vistos = new Set<string>();

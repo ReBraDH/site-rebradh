@@ -15,7 +15,7 @@ Feito com [Astro](https://astro.build), editado pelo [Decap CMS](https://decapcm
 | Configuração do painel | `public/admin/config.yml` |
 | Páginas e aparência | `src/pages/`, `src/components/`, `src/styles/` |
 
-Os pesquisadores de cada programa saem das listas de membros dos GTs, e os totais (15 programas, 21 GTs) são contados sozinhos.
+Os totais (15 programas, 21 GTs) são contados sozinhos.
 
 ## Rodar no computador
 
