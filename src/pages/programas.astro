@@ -38,7 +38,6 @@ const lista = programas.map((p) => ({ ...p, id: chave(p.sigla), pessoas: pesquis
       <div class="coluna equipe" id={`pesquisadores-${p.id}`} data-equipe={p.id} tabindex="-1">
         <div class="entre"><h2>{p.sigla} · {p.programa}</h2><span>Pesquisadoras e pesquisadores e seus Grupos de Trabalho</span></div>
         <ul>{p.pessoas.map((x) => <li><span>{x.nome}</span><span class="gts">{x.gts.map((n, i) => <>{i > 0 && ', '}<a href={link(`/grupos-de-trabalho/#gt-${n}`)}>GT {n}</a></>)}</span></li>)}</ul>
-        <span>Seu programa quer integrar a Rede? <a href={link('/contato/')}>Fale com a coordenação</a>.</span>
       </div>
     ))}
   </section>

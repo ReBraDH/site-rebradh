@@ -8,4 +8,4 @@ pdf: "https://zenodo.org"
 citar: "https://zenodo.org"
 ordem: 1
 provisorio: true
-publicado: true
+publicado: false
