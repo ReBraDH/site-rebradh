@@ -55,6 +55,7 @@ a:hover { color: var(--azul); }
 /* Texto longo das notícias */
 .prosa { font-size: 18px; line-height: 1.7; max-width: 720px; }
 .prosa > * + * { margin-top: 1.1em; }
+.prosa li + li { margin-top: .6em; }
 .prosa h2 { font-size: 28px; line-height: 1.2; margin-top: 1.6em; }
 .prosa h3 { font-size: 21px; margin-top: 1.5em; }
 .prosa img { border-radius: 8px; height: auto; }
