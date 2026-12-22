@@ -8,87 +8,115 @@ ementa:
   - "Direitos da Natureza e dos Animais"
   - "Agenda 2030 e Transição Ecológica Justa"
 membros:
-  - nome: "Claudio José Franzolin"
+  - nome: "Claudio Jose Franzolin"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
-  - nome: "Livia Gaigher B. Campello"
+  - nome: "Livia Gaigher Bosio Campello"
+    tratamento: "Profa. Dra."
     programas:
       - "UFMS"
-  - nome: "Josué Mastrodi Neto"
+  - nome: "Josue Mastrodi Neto"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
-  - nome: "Daniel Ribeiro Préve"
+  - nome: "Daniel Ribeiro Preve"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Antonio Carlos Wolkmer"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Karine Gonçalves Carneiro"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Natália de Souza Lisbôa"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
-  - nome: "Tatiana Ribeiro De Souza"
+  - nome: "Tatiana Ribeiro de Souza"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
-  - nome: "Clóvis Eduardo M. da Silveira"
+  - nome: "Clóvis Eduardo Malinverni da Silveira"
+    tratamento: "Prof. Dr."
     programas:
       - "UCS"
   - nome: "Talissa Truccolo Reato"
+    tratamento: "Profa. Dra."
     programas:
       - "UCS"
   - nome: "Daniel Rubens Cenci"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIJUÍ"
   - nome: "Anna Paula Bagetti Zeifert"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIJUÍ"
   - nome: "Sidney Cesar Silva Guerra"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Luciana Costa da Fonseca"
+    tratamento: "Profa. Dra."
     programas:
       - "CESUPA"
   - nome: "Jose Heder Benatti"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
-  - nome: "Lise Tupiassu"
+  - nome: "Lise Vieira da Costa Tupiassu"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"
-  - nome: "Eliane Moreira"
+  - nome: "Eliane Cristina Pinto Moreira Folhes"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"
-  - nome: "João Daniel Sá"
+  - nome: "João Daniel Macedo Sá"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Diego Moura de Araújo"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIFAP"
   - nome: "Maria Méndez Rocasolano"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Vanessa Terrade"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
-  - nome: "Fernanda Henrique C. Alcântara"
+  - nome: "Fernanda Henrique Cupertino Alcântara"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Kátia Ragnini Scherer"
+    tratamento: "Profa. Dra."
     programas:
       - "FURB"
   - nome: "Milena Petters Melo"
+    tratamento: "Profa. Dra."
     programas:
       - "FURB"
   - nome: "Nicolau Cardoso Neto"
+    tratamento: "Prof. Dr."
     programas:
       - "FURB"
   - nome: "Dimas Pereira Duarte Júnior"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
   - nome: "Henrique Ribeiro Cardoso"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
-  - nome: "Luis Antonio Monteiro de Brito"
+  - nome: "Luis Antonio Gomes de Souza Monteiro de Brito"
+    tratamento: "Prof. Dr."
     programas:
       - "CESUPA"

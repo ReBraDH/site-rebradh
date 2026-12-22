@@ -30,7 +30,7 @@ const lista = gts.map((g) => ({ ...g, cor: cor(g.numero - 1), ...membrosPorProgr
                     {x.logo ? <img src={link(x.logo)} alt="" width="600" height="400" loading="lazy" /> : <span class="iniciais" aria-hidden="true">{x.sigla.split(' ')[0].slice(0, 4)}</span>}
                     <div class="coluna"><span class="sigla">{x.sigla}</span><span class="qtd">{x.nomes.length === 1 ? '1 pesquisador(a)' : `${x.nomes.length} pesquisadores`}</span></div>
                   </div>
-                  <ul>{x.nomes.map((n) => <li>{n}</li>)}</ul>
+                  <ul>{x.nomes.map((n) => <li>{n.tratamento} {n.nome}</li>)}</ul>
                 </div>
               ))}
             </div>

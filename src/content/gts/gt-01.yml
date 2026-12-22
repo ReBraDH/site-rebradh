@@ -10,87 +10,110 @@ ementa:
   - "Pluralismo Jurídico"
 membros:
   - nome: "Débora Ferrazzo"
+    tratamento: "Profa. Dra."
     programas:
       - "UNESC"
   - nome: "Fernanda da Silva Lima"
+    tratamento: "Profa. Dra."
     programas:
       - "PUC-Campinas"
   - nome: "Guilherme Perez Cabral"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
   - nome: "Vinícius Gomes Casalino"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
-  - nome: "João Paulo Allain Teixeira"
+  - nome: "João Paulo Fernandes de Souza Allain Teixeira"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
-  - nome: "Érica Babini"
+  - nome: "Érica Babini Lapa do Amaral Machado"
+    tratamento: "Profa. Dra."
     programas:
       - "UNICAP"
   - nome: "Antonio Carlos Wolkmer"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Bruno Camilloto Arantes"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
   - nome: "Natália de Souza Lisbôa"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Tatiana Ribeiro de Souza"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Alexandre Cortez Fernandes"
+    tratamento: "Prof. Dr."
     programas:
       - "UCS"
   - nome: "Lilian Márcia Balmant Emerique"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Doglas Cesar Lucas"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIJUÍ"
   - nome: "André Leonardo Copetti Santos"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIJUÍ"
-  - nome: "José Claudio M. de Brito Filho"
+  - nome: "José Claudio Monteiro de Brito Filho"
+    tratamento: "Prof. Dr."
     programas:
       - "CESUPA"
   - nome: "Gabriela Maia Rebouças"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIT"
-  - nome: "João Paulo Allain Teixeira"
-    programas:
-      - "UNICAP"
-  - nome: "Vladmir Silveira"
+  - nome: "Vladmir Oliveira da Silveira"
+    tratamento: "Prof. Dr."
     programas:
       - "UFMS"
-  - nome: "Saulo de Matos"
+  - nome: "Saulo Monteiro Martinho de Matos"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
-  - nome: "Paulo Weyl"
+  - nome: "Paulo Sérgio Weyl Albuquerque Costa"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Adalberto Fernandes Sá Junior"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Maria Paula Lucia de Oliveira"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
-  - nome: "Edna Raquel R. Santos Hogemann"
+  - nome: "Edna Raquel Rodrigues Santos Hogemann"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Oswaldo Pereira de Lima Junior"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Vanessa Santos do Canto"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Ivone Fernandes Morcilo Lixa"
+    tratamento: "Profa. Dra."
     programas:
       - "FURB"
-  - nome: "Raquel Fabiana L. Sparemberger"
+  - nome: "Raquel Fabiana Lopes Sparemberger"
+    tratamento: "Profa. Dra."
     programas:
-      - "FURB"
       - "FURG"
   - nome: "Waleska Miguel Batista"
+    tratamento: "Profa. Dra."
     programas:
       - "PUC-Campinas"

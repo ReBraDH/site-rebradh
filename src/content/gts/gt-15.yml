@@ -9,36 +9,47 @@ ementa:
   - "Cultura e Democracia"
 membros:
   - nome: "Débora Ferrazzo"
+    tratamento: "Profa. Dra."
     programas:
       - "UNESC"
   - nome: "André de Abreu Costa"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
   - nome: "Natália de Souza Lisbôa"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Gabriela Maia Rebouças"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIT"
-  - nome: "Maurinice Wenceslau"
+  - nome: "Maurinice Evaristo Wenceslau"
+    tratamento: "Profa. Dra."
     programas:
       - "UFMS"
   - nome: "Ricardo Araujo Dib Taxi"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Antonio Sabino da Silva Neto"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIFAP"
-  - nome: "Alexandre Saldanha"
+  - nome: "Alexandre Henrique Tavares Saldanha"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
   - nome: "Juliana Neuenschwander Magalhães"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Daniela Silva Fontoura de Barcellos"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
-  - nome: "Luiz Eduardo de V. Figueira"
+  - nome: "Luiz Eduardo de Vasconcellos Figueira"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Juliano Bitencourt Campos"

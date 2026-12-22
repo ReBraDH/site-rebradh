@@ -9,57 +9,73 @@ ementa:
   - "Epistemologias Indígenas"
 membros:
   - nome: "Débora Ferrazzo"
+    tratamento: "Profa. Dra."
     programas:
       - "UNESC"
-  - nome: "Daniel Ribeiro Préve"
+  - nome: "Daniel Ribeiro Preve"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Carlos Magno de Souza Paiva"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
   - nome: "Karine Gonçalves Carneiro"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Natália de Souza Lisbôa"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Tatiana Ribeiro de Souza"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Clóvis Eduardo Malinverni da Silveira"
+    tratamento: "Prof. Dr."
     programas:
       - "UCS"
   - nome: "Jane Felipe Beltrão"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"
   - nome: "Adalberto Fernandes Sá Junior"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Juliana Monteiro Pedro"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIFAP"
   - nome: "Daize Fernanda Wagner"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIFAP"
-  - nome: "Hilario Aguilera"
+  - nome: "Antonio Hilario Aguilera Urquiza"
+    tratamento: "Prof. Dr."
     programas:
       - "UFMS"
   - nome: "Gabriela Maia Rebouças"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIT"
   - nome: "Juliana Neuenschwander Magalhães"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Juliano Bitencourt Campos"
     programas:
       - "UNESC"
   - nome: "Raquel Fabiana Lopes Sparemberger"
+    tratamento: "Profa. Dra."
     programas:
-      - "FURB"
       - "FURG"
   - nome: "Willis Santiago Guerra Filho"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Fran Espinoza"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"

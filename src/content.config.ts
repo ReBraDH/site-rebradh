@@ -118,7 +118,7 @@ const gts = defineCollection({
     titulo: z.string(),
     descricao: z.string(),
     ementa: z.array(z.string()).default([]),
-    membros: z.array(z.object({ nome: z.string(), programas: z.array(z.string()).min(1) })).default([]),
+    membros: z.array(z.object({ nome: z.string(), tratamento: texto, programas: z.array(z.string()).min(1) })).default([]),
   }),
 });
 

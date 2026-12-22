@@ -9,41 +9,54 @@ ementa:
   - "Saúde, Controle e Tecnociência"
 membros:
   - nome: "Pedro Pulzatto Peruzzo"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
   - nome: "Gabrielle Scola Dutra"
+    tratamento: "Profa. Dra."
     programas:
       - "UNESC"
   - nome: "André de Abreu Costa"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
   - nome: "Karine Gonçalves Carneiro"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Janaína Machado Sturza"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIJUÍ"
   - nome: "Sandro Alex de Souza Simões"
+    tratamento: "Prof. Dr."
     programas:
       - "CESUPA"
   - nome: "Gabriela Maia Rebouças"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIT"
-  - nome: "Jean François Deluschey"
+  - nome: "Jean-François Yves Deluchey"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Ana Paula Barbosa-Fohrmann"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
-  - nome: "Edna Raquel R. Santos Hogemann"
+  - nome: "Edna Raquel Rodrigues Santos Hogemann"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Giselle Marie Krepsky"
+    tratamento: "Profa. Dra."
     programas:
       - "FURB"
-  - nome: "Helena Maria Z. de Azeredo Orselli"
+  - nome: "Helena Maria Zanetti de Azeredo Orselli"
+    tratamento: "Profa. Dra."
     programas:
       - "FURB"
-  - nome: "Carlos Alberto P. das Neves Bolonha"
+  - nome: "Carlos Alberto Pereira das Neves Bolonha"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"

@@ -9,51 +9,67 @@ ementa:
   - "Proteção de Minorias e População em Situação de Rua"
 membros:
   - nome: "Reginaldo de Souza Vieira"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Fernanda da Silva Lima"
+    tratamento: "Profa. Dra."
     programas:
       - "PUC-Campinas"
   - nome: "Gabrielle Scola Dutra"
+    tratamento: "Profa. Dra."
     programas:
       - "UNESC"
   - nome: "Guilherme Perez Cabral"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
   - nome: "Iara Antunes de Souza"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Luciana Fernandes Berlini"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Ana Maria Paim Camardelo"
+    tratamento: "Profa. Dra."
     programas:
       - "UCS"
   - nome: "Daniela Silva Fontoura de Barcellos"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Fabiana Rodrigues Barletta"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Ana Paula Barbosa-Fohrmann"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
-  - nome: "Joice Graciele Nielsson"
+  - nome: "Jóice Graciele Nielsson"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIJUÍ"
   - nome: "Janaína Machado Sturza"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIJUÍ"
   - nome: "Maiquel Ângelo Dezordi Wermuth"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIJUÍ"
   - nome: "Adalberto Fernandes Sá Junior"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Ronaldo Alves Marinho da Silva"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
   - nome: "Ricardo José das Mercês Carneiro"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
   - nome: "Higor Freitas"
@@ -62,15 +78,19 @@ membros:
   - nome: "Juliana Paganini"
     programas:
       - "UNESC"
-  - nome: "Edna Raquel R. Santos Hogemann"
+  - nome: "Edna Raquel Rodrigues Santos Hogemann"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Carlos Augusto Alcântara Machado"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
-  - nome: "Sheila Stolz"
+  - nome: "Sheila Stolz da Silveira"
+    tratamento: "Profa. Dra."
     programas:
       - "FURG"
   - nome: "Waleska Miguel Batista"
+    tratamento: "Profa. Dra."
     programas:
       - "PUC-Campinas"

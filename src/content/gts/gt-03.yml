@@ -8,47 +8,62 @@ ementa:
   - "Justiça Restaurativa e Direitos Humanos"
 membros:
   - nome: "Lúcio Grassi de Gouveia"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
   - nome: "Maurício da Cunha Savino Filó"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
-  - nome: "Flaviane de Magalhães B. B. de Morais"
+  - nome: "Flaviane de Magalhães Barros Bolzan de Morais"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Leonardo Silva Nunes"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
   - nome: "Rosane Teresinha Carvalho Porto"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIJUÍ"
   - nome: "Rafaela Teixeira Sena Daibes Resque"
+    tratamento: "Profa. Dra."
     programas:
       - "CESUPA"
-  - nome: "Augusto Cesar Leite de Rezende"
+  - nome: "Augusto César Leite de Resende"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
   - nome: "Gabriela Maia Rebouças"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIT"
   - nome: "Carlos Augusto Alcântara Machado"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
-  - nome: "Vladmir Silveira"
+  - nome: "Vladmir Oliveira da Silveira"
+    tratamento: "Prof. Dr."
     programas:
       - "UFMS"
-  - nome: "Cristina Terezo"
+  - nome: "Cristina Figueiredo Terezo Ribeiro"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"
-  - nome: "Gisele Goés"
+  - nome: "Gisele Santos Fernandes Góes"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"
   - nome: "Simone Maria Palheta Pires"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIFAP"
   - nome: "Feliciano Alcides Dias"
+    tratamento: "Prof. Dr."
     programas:
       - "FURB"
   - nome: "Marcelino da Silva Meleu"
+    tratamento: "Prof. Dr."
     programas:
       - "FURB"

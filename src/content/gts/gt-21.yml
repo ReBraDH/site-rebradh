@@ -5,30 +5,39 @@ ementa:
   - "Economia Solidária e Cooperativismo"
   - "Agricultura Familiar e Sustentabilidade Econômica"
 membros:
-  - nome: "Dimas Oliveira Estevam"
+  - nome: "Dimas de Oliveira Estevam"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Maria Carolina Rosa Gullo"
+    tratamento: "Profa. Dra."
     programas:
       - "UCS"
   - nome: "Suzy Elizabeth Cavalcante Koury"
+    tratamento: "Profa. Dra."
     programas:
       - "CESUPA"
-  - nome: "Vladmir Silveira"
+  - nome: "Vladmir Oliveira da Silveira"
+    tratamento: "Prof. Dr."
     programas:
       - "UFMS"
-  - nome: "Livia Gaigher B. Campello"
+  - nome: "Livia Gaigher Bosio Campello"
+    tratamento: "Profa. Dra."
     programas:
       - "UFMS"
   - nome: "Mauro Osorio da Silva"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Sidney Cesar Silva Guerra"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
-  - nome: "Fernanda Henrique C. Alcântara"
+  - nome: "Fernanda Henrique Cupertino Alcântara"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Felipe Franz Wienke"
+    tratamento: "Prof. Dr."
     programas:
       - "FURG"

@@ -71,22 +71,22 @@ export async function textoPagina(id: string) {
   return { ...pagina.data, titulo: trocar(pagina.data.titulo), introducao: trocar(pagina.data.introducao) };
 }
 
-/** Membros de um GT agrupados por programa, sem nomes repetidos. */
+/** Membros de um GT agrupados por programa. Quem está em dois programas aparece nos dois e conta uma vez no total. */
 export function membrosPorPrograma(gt: (typeof gts)[number]) {
-  const vistos = new Set<string>();
-  const grupos = new Map<string, string[]>();
-  for (const m of gt.membros) {
-    if (vistos.has(chave(m.nome))) continue;
-    vistos.add(chave(m.nome));
-    const sigla = m.programas.join(' e ');
-    grupos.set(sigla, [...(grupos.get(sigla) ?? []), m.nome]);
-  }
+  const vistos = new Set(gt.membros.map((m) => chave(m.nome)));
+  const grupos = new Map<string, Map<string, { nome: string; tratamento?: string }>>();
+  for (const { nome, tratamento, programas: siglas } of gt.membros)
+    for (const sigla of siglas) {
+      const grupo = grupos.get(sigla) ?? new Map();
+      if (!grupo.has(chave(nome))) grupo.set(chave(nome), { nome, tratamento });
+      grupos.set(sigla, grupo);
+    }
   return {
     total: vistos.size,
     grupos: [...grupos]
       .map(([sigla, nomes]) => ({
         sigla,
-        nomes: nomes.sort((a, b) => a.localeCompare(b, 'pt-BR')),
+        nomes: [...nomes.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
         logo: programas.find((p) => p.sigla === sigla)?.logo,
       }))
       .sort((a, b) => b.nomes.length - a.nomes.length || a.sigla.localeCompare(b.sigla, 'pt-BR')),

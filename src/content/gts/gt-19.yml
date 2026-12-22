@@ -9,47 +9,61 @@ ementa:
   - "Pós-democracia"
 membros:
   - nome: "Reginaldo de Souza Vieira"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Débora Ferrazzo"
+    tratamento: "Profa. Dra."
     programas:
       - "UNESC"
   - nome: "Bruno Camilloto Arantes"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
-  - nome: "Glauco Salomão"
+  - nome: "Glauco Salomão Leite"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
   - nome: "Doglas Cesar Lucas"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIJUÍ"
   - nome: "Juliana Rodrigues Freitas"
+    tratamento: "Profa. Dra."
     programas:
       - "CESUPA"
   - nome: "André Leonardo Copetti Santos"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIJUÍ"
-  - nome: "Vivian Gregori"
+  - nome: "Vivian de Almeida Gregori Torres"
+    tratamento: "Profa. Dra."
     programas:
       - "UFMS"
   - nome: "Breno Baía Magalhães"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
-  - nome: "Antonio Maués"
+  - nome: "Antonio Gomes Moreira Maués"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
-  - nome: "Marcus André de Souza C. da Silva"
+  - nome: "Marcus André de Souza Cardoso da Silva"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIFAP"
   - nome: "Margarida Maria Lacombe Camargo"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Juliana Neuenschwander Magalhães"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Juliana Paganini"
     programas:
       - "UNESC"
-  - nome: "Oswaldo Pereira De Lima Junior"
+  - nome: "Oswaldo Pereira de Lima Junior"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"

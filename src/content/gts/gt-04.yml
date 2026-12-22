@@ -9,86 +9,113 @@ ementa:
   - "Governança e Accountability"
 membros:
   - nome: "Reginaldo de Souza Vieira"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Aleteia Hummes Thaines"
+    tratamento: "Profa. Dra."
     programas:
       - "PUC-Campinas"
-  - nome: "Claudio José Franzolin"
+  - nome: "Claudio Jose Franzolin"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
   - nome: "Josue Mastrodi Neto"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
-  - nome: "Maurício Savino da Cunha Filó"
+  - nome: "Maurício da Cunha Savino Filó"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
-  - nome: "Theresa Nóbrega"
+  - nome: "Theresa Christine de Albuquerque Nóbrega"
+    tratamento: "Profa. Dra."
     programas:
       - "UNICAP"
   - nome: "Felipe Comarela Milanez"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
   - nome: "Clóvis Eduardo Malinverni da Silveira"
+    tratamento: "Prof. Dr."
     programas:
       - "UCS"
-  - nome: "Emiliano Rodrigues B. Depolli Paes"
+  - nome: "Emiliano Rodrigues Brunet Depolli Paes"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Eleonora Mesquita Ceia"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
-  - nome: "Carlos Alberto P. das Neves Bolonha"
+  - nome: "Carlos Alberto Pereira das Neves Bolonha"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Linara Oeiras Assunção"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIFAP"
   - nome: "Juliana Paganini"
     programas:
       - "UNESC"
-  - nome: "Luma Scaff"
+  - nome: "Luma Cavaleiro de Macêdo Scaff"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"
-  - nome: "Alexandre Silveira"
+  - nome: "Alexandre Coutinho da Silveira"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Ana Elizabeth Neirão Reymão"
+    tratamento: "Profa. Dra."
     programas:
       - "CESUPA"
   - nome: "Homero Lamarão Neto"
+    tratamento: "Prof. Dr."
     programas:
       - "CESUPA"
   - nome: "Jean Carlos Dias"
+    tratamento: "Prof. Dr."
     programas:
       - "CESUPA"
-  - nome: "Patrícia Verônica N. C. Sobral de Souza"
+  - nome: "Patrícia Verônica Nunes Carvalho Sobral de Souza"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIT"
   - nome: "Henrique Ribeiro Cardoso"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
-  - nome: "Luciani Coimbra"
+  - nome: "Luciani Coimbra de Carvalho"
+    tratamento: "Profa. Dra."
     programas:
       - "UFMS"
   - nome: "Emerson Affonso da Costa Moura"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "André Ricardo Cruz Fontes"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Vanessa Terrade"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Taissa Sales Romeiro"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
-  - nome: "Edna Raquel R. Santos Hogemann"
+  - nome: "Edna Raquel Rodrigues Santos Hogemann"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Maria Paula Lucia de Oliveira"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIRIO"
   - nome: "Leonardo da Rocha de Souza"
+    tratamento: "Prof. Dr."
     programas:
       - "FURB"

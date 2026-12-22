@@ -7,41 +7,54 @@ ementa:
   - "Desigualdade, Precarização e Justiça Social"
 membros:
   - nome: "Rodrigo Goldschmidt"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
-  - nome: "Amauri Cesar Alves"
+  - nome: "Amauri César Alves"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
-  - nome: "Flavia Souza Maximo Pereira"
+  - nome: "Flávia Souza Máximo Pereira"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Rosane Teresinha Carvalho Porto"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIJUÍ"
   - nome: "Vanessa Rocha Ferreira"
+    tratamento: "Profa. Dra."
     programas:
       - "CESUPA"
   - nome: "Ricardo José das Mercês Carneiro"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
-  - nome: "Ynes Felix"
+  - nome: "Ynes da Silva Félix"
+    tratamento: "Profa. Dra."
     programas:
       - "UFMS"
-  - nome: "Valena Jacob"
+  - nome: "Valena Jacob Chaves"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"
-  - nome: "João Daniel Daibes"
+  - nome: "João Daniel Daibes Resque"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Fábio Túlio Barroso"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
   - nome: "Rodrigo de Lacerda Carelli"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Sayonara Grillo"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Waleska Miguel Batista"
+    tratamento: "Profa. Dra."
     programas:
       - "PUC-Campinas"

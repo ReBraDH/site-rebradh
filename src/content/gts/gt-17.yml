@@ -7,48 +7,63 @@ ementa:
   - "Justiça tributária e combate às desigualdades sociais"
   - "Desenvolvimento socioeconômico e direitos humanos"
 membros:
-  - nome: "Yduan Oliveira May"
+  - nome: "Yduan de Oliveira May"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Felipe Comarela Milanez"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
   - nome: "Lise Vieira da Costa Tupiassu"
+    tratamento: "Profa. Dra."
     programas:
       - "CESUPA"
-  - nome: "Lidia Ribas"
+  - nome: "Lídia Maria Lopes Rodrigues Ribas"
+    tratamento: "Profa. Dra."
     programas:
       - "UFMS"
-  - nome: "Abner Jaques"
+  - nome: "Abner da Silva Jaques"
+    tratamento: "Prof. Dr."
     programas:
       - "UFMS"
-  - nome: "Luma Scaff"
+  - nome: "Luma Cavaleiro de Macêdo Scaff"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"
-  - nome: "Alexandre Silveira"
+  - nome: "Alexandre Coutinho da Silveira"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Mauro Osorio da Silva"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Benedito Fonseca e Souza Adeodato"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Ivan César Ribeiro"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "José Carlos Buzanello"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Ricardo Hasson Sayeg"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Priscila Zeni de Sá"
+    tratamento: "Profa. Dra."
     programas:
       - "FURB"
-  - nome: "Hélio Ourem"
+  - nome: "Hélio Silvio Ourém Campos"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
-  - nome: "Raymundo Juliano"
+  - nome: "Raymundo Juliano Rego Feitosa"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"

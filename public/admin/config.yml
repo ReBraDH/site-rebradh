@@ -188,10 +188,11 @@ collections:
         label_singular: Membro
         widget: list
         collapsed: true
-        summary: '{{fields.nome}}'
-        hint: 'A página Programas usa esta lista. Escreva o nome sempre do mesmo jeito em todos os GTs.'
+        summary: '{{fields.tratamento}} {{fields.nome}}'
+        hint: 'Escreva o nome sempre do mesmo jeito em todos os GTs.'
         fields:
-          - { name: nome, label: Nome, widget: string }
+          - { name: nome, label: Nome, widget: string, hint: 'Sem Prof. ou Dr., que ficam no campo abaixo.' }
+          - { name: tratamento, label: Tratamento, widget: select, required: false, options: ['Prof. Dr.', 'Profa. Dra.'] }
           - { name: programas, label: Programa(s), widget: relation, collection: programas, value_field: sigla, search_fields: [sigla, instituicao], display_fields: [sigla], multiple: true, min: 1, options_length: 50 }
 
   - name: coordenacao

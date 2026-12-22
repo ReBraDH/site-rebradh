@@ -9,44 +9,58 @@ ementa:
   - "Justiça Espacial e Direito ao Território"
 membros:
   - nome: "Aleteia Hummes Thaines"
+    tratamento: "Profa. Dra."
     programas:
       - "PUC-Campinas"
-  - nome: "Claudio José Franzolin"
+  - nome: "Claudio Jose Franzolin"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
   - nome: "Josue Mastrodi Neto"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
-  - nome: "Daniel Ribeiro Préve"
+  - nome: "Daniel Ribeiro Preve"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Karine Gonçalves Carneiro"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Natália de Souza Lisbôa"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Tatiana Ribeiro de Souza"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Mariana Trotta Dallalana Quintans"
+    tratamento: "Profa. Dra."
     programas:
       - "UFRJ"
   - nome: "Mauro Osorio da Silva"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Reginaldo de Souza Vieira"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Elenise Felzke Schonardie"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIJUÍ"
   - nome: "Diogo de Calasans Melo Andrade"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
-  - nome: "Bruno Soeiro"
+  - nome: "Bruno Soeiro Vieira"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
-  - nome: "Daniella Dias"
+  - nome: "Daniella Maria dos Santos Dias"
+    tratamento: "Profa. Dra."
     programas:
       - "UFPA"

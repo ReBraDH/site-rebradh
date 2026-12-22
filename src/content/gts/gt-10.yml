@@ -9,93 +9,121 @@ ementa:
   - "Novos Direitos e Inovação Tecnológica"
 membros:
   - nome: "Rodrigo Goldschmidt"
+    tratamento: "Prof. Dr."
     programas:
       - "UNESC"
   - nome: "Aleteia Hummes Thaines"
+    tratamento: "Profa. Dra."
     programas:
       - "PUC-Campinas"
   - nome: "Claudio Jose Franzolin"
+    tratamento: "Prof. Dr."
     programas:
       - "PUC-Campinas"
   - nome: "Juliana Paganini"
     programas:
       - "UNESC"
-  - nome: "Marcelo de Araújo"
+  - nome: "Marcelo de Araujo"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
-  - nome: "Carlos Alberto P. das Neves Bolonha"
+  - nome: "Carlos Alberto Pereira das Neves Bolonha"
+    tratamento: "Prof. Dr."
     programas:
       - "UFRJ"
   - nome: "Felipe Comarela Milanez"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
-  - nome: "Renata Barbosa De Almeida"
+  - nome: "Renata Barbosa de Almeida"
+    tratamento: "Profa. Dra."
     programas:
       - "UFOP"
   - nome: "Roberto Henrique Pôrto Nogueira"
+    tratamento: "Prof. Dr."
     programas:
       - "UFOP"
   - nome: "Mateus de Oliveira Fornasier"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIJUÍ"
   - nome: "Dennis Verbicaro Soares"
+    tratamento: "Prof. Dr."
     programas:
       - "CESUPA"
-  - nome: "Patrícia Verônica N. C. Sobral de Souza"
+  - nome: "Patrícia Verônica Nunes Carvalho Sobral de Souza"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIT"
   - nome: "Henrique Ribeiro Cardoso"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
   - nome: "Clara Cardoso Machado Jaborandy"
+    tratamento: "Profa. Dra."
     programas:
       - "UNIT"
   - nome: "Diogo de Calasans Melo Andrade"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIT"
-  - nome: "Gustavo Santos"
+  - nome: "Gustavo Ferreira Santos"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
-  - nome: "Alexandre Pimentel"
+  - nome: "Alexandre Freire Pimentel"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
-  - nome: "Maria Rita Holanda"
+  - nome: "Maria Rita de Holanda Silva Oliveira"
+    tratamento: "Profa. Dra."
     programas:
       - "UNICAP"
-  - nome: "Theresa Nóbrega"
+  - nome: "Theresa Christine de Albuquerque Nóbrega"
+    tratamento: "Profa. Dra."
     programas:
       - "UNICAP"
-  - nome: "Stefano Toscano"
+  - nome: "Stéfano Gonçalves Regis Toscano"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
-  - nome: "Alexandre Saldanha"
+  - nome: "Alexandre Henrique Tavares Saldanha"
+    tratamento: "Prof. Dr."
     programas:
       - "UNICAP"
-  - nome: "Dennis Verbicaro"
+  - nome: "Dennis Verbicaro Soares"
+    tratamento: "Prof. Dr."
     programas:
       - "UFPA"
   - nome: "Leonardo de Andrade Mattietto"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Oswaldo Pereira de Lima Junior"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Willis Santiago Guerra Filho"
+    tratamento: "Prof. Dr."
     programas:
       - "UNIRIO"
   - nome: "Alejandro Knaesel Arrabal"
+    tratamento: "Prof. Dr."
     programas:
       - "FURB"
   - nome: "Clovis Reis"
+    tratamento: "Prof. Dr."
     programas:
       - "FURB"
   - nome: "Feliciano Alcides Dias"
+    tratamento: "Prof. Dr."
     programas:
       - "FURB"
   - nome: "Giselle Marie Krepsky"
+    tratamento: "Profa. Dra."
     programas:
       - "FURB"
   - nome: "Raquel Fabiana Lopes Sparemberger"
+    tratamento: "Profa. Dra."
     programas:
-      - "FURB"
       - "FURG"
