@@ -19,7 +19,7 @@ const lista = programas.map((p) => ({ ...p, id: chave(p.sigla), pessoas: pesquis
       {lista.map((p) => (
         <article id={p.sigla} data-programa={p.id} data-regiao={p.regiao}>
           <div class="topo-cartao">
-            {p.logo ? <img src={link(p.logo)} alt={`Logo do programa da ${p.sigla}`} width="84" height="84" loading="lazy" /> : <div class="sem-imagem logo-vazio">Logo</div>}
+            {p.logo ? <img src={link(p.logo)} alt={`Logo do programa da ${p.sigla}`} width="600" height="400" loading="lazy" /> : <div class="sem-imagem logo-vazio">Logo</div>}
             <div class="coluna"><span class="sigla">{p.sigla}</span><span class="instituicao">{p.instituicao}</span></div>
           </div>
           <h3>{p.programa}</h3>
@@ -91,7 +91,7 @@ const lista = programas.map((p) => ({ ...p, id: chave(p.sigla), pessoas: pesquis
   article { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
   article.escolhido { border-color: var(--rosa); box-shadow: 0 0 0 1px var(--rosa); }
   .topo-cartao { display: flex; gap: 16px; align-items: center; }
-  .topo-cartao img, .logo-vazio { flex: 0 0 84px; width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 0 0 1px var(--linha); }
+  .topo-cartao img, .logo-vazio { flex: 0 0 126px; width: 126px; height: 84px; object-fit: contain; background-color: #fff; border-radius: 8px; box-shadow: 0 0 0 1px var(--linha); }
   .topo-cartao .coluna { gap: 4px; min-width: 0; }
   .sigla { font-family: var(--marca); font-weight: 800; font-size: 20px; }
   .instituicao { font-size: 14px; color: var(--texto); line-height: 1.35; }

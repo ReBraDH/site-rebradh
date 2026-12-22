@@ -64,7 +64,7 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
     <div class="faixa coluna">
       <span class="olho">Programas membros</span>
       <h2>{programas.length} programas de pós-graduação em Direito, do Amapá ao Rio Grande do Sul</h2>
-      <div class="logos">{comLogo.map((p) => <a href={link(`/programas/#${p.sigla}`)} title={p.sigla}><img src={link(p.logo!)} alt={p.sigla} width="96" height="96" loading="lazy" /></a>)}</div>
+      <div class="logos">{comLogo.map((p) => <a href={link(`/programas/#${p.sigla}`)} title={p.sigla}><img src={link(p.logo!)} alt={p.sigla} width="600" height="400" loading="lazy" /></a>)}</div>
       <a class="botao contorno" href={link('/programas/')}>Conheça os programas</a>
     </div>
   </section>
@@ -126,8 +126,9 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
   .membros > div { padding-block: 72px; gap: 28px; align-items: center; text-align: center; }
   .membros h2 { font-size: 40px; max-width: 760px; }
   .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 1000px; }
-  .logos a { border-radius: 50%; background: #fff; box-shadow: 0 4px 14px rgba(22, 25, 74, .1); }
-  .logos img { border-radius: 50%; display: block; }
+  .logos a { width: 156px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 4px 14px rgba(22, 25, 74, .1); }
+  .logos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
+  @media (max-width: 480px) { .logos { gap: 12px; } .logos a { width: calc(50% - 6px); } }
 
   .aconteceu { padding-block: 64px 96px; gap: 48px; }
   .intro { flex: 1 1 300px; min-width: 0; gap: 16px; }
