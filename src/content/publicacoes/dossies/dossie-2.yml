@@ -7,4 +7,4 @@ organizacao: "[nomes]"
 link: "https://zenodo.org"
 ordem: 2
 provisorio: true
-publicado: true
+publicado: false
