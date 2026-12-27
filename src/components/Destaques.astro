@@ -1,39 +1,43 @@
 ---
-import { dataCurta, eventosFuturos, link, seminarios } from '../lib/rede';
+import { dataCurta, eventosFuturos, foco, link, noticias, seminarios } from '../lib/rede';
 
-interface Destaque { rotulo: string; quando: string; titulo: string; href: string; acao: string; imagem?: string; alt?: string; marca?: string }
+interface Destaque { rotulo: string; titulo: string; resumo?: string; href: string; acao: string; imagem?: string; alt?: string; estilo?: string; preenche?: boolean; marca?: string }
 const junta = (...t: (string | undefined)[]) => t.filter(Boolean).join(' · ');
 
-// Só eventos: primeiro os próximos, depois os seminários que já têm foto.
-const realizados = seminarios.filter((s) => !s.provisorio);
-const comFoto = realizados.filter((s) => s.fotos.length > 0);
+// Próximos eventos, depois as notícias prontas (a mais recente primeiro) e os seminários com foto.
+// O que a notícia não define em "Cartão da página inicial" vem dela mesma.
 const itens: Destaque[] = [
-  ...eventosFuturos.slice(0, 3).map((e) => ({
-    rotulo: junta('Próximo evento', e.ciclo), quando: junta(e.etapa, dataCurta(e.data)), titulo: e.titulo,
+  ...eventosFuturos.slice(0, 2).map((e) => ({
+    rotulo: junta('Próximo evento', e.etapa, dataCurta(e.data)), titulo: e.titulo, resumo: e.descricao,
     href: e.inscricao ?? link('/eventos/'), acao: e.inscricao ? 'Fazer inscrição' : 'Ver eventos', marca: dataCurta(e.data).slice(0, 5),
   })),
-  ...(comFoto.length > 0 ? comFoto : realizados.slice(0, 1)).map((s) => ({
-    rotulo: s.local, quando: s.quando, titulo: `${s.titulo} de Pesquisa Jurídica em Direitos Humanos`,
-    href: link('/eventos/#seminarios'), acao: 'Ver o seminário', imagem: s.fotos[0]?.foto, alt: s.fotos[0]?.descricao, marca: s.numero,
+  ...noticias.filter((n) => !n.data.provisorio).slice(0, 4).map(({ id, data: n }) => ({
+    rotulo: n.inicio.rotulo ?? junta(n.categoria, n.data && dataCurta(n.data)), titulo: n.inicio.titulo ?? n.titulo, resumo: n.inicio.resumo ?? n.resumo,
+    href: n.inicio.link ?? link(`/noticias/${id}/`), acao: n.inicio.acao ?? 'Ler a notícia',
+    imagem: n.inicio.imagem ?? n.imagem, alt: n.inicio.imagem ? '' : n.imagem_alt, estilo: foco(n), preenche: !!n.inicio.imagem,
   })),
-].slice(0, 3);
+  ...seminarios.filter((s) => !s.provisorio && s.fotos.length > 0).slice(0, 3).map((s) => ({
+    rotulo: junta('Evento', s.quando), titulo: s.titulo, resumo: s.local,
+    href: link('/eventos/#seminarios'), acao: 'Ver o seminário', imagem: s.fotos[0].foto, alt: s.fotos[0].descricao,
+  })),
+];
 const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', rel: 'noopener' } : {});
 ---
 {itens.length > 0 && (
-  <section class="destaques" aria-roledescription="carrossel" aria-label="Eventos da Rede">
+  <section class="destaques" aria-roledescription="carrossel" aria-label="Notícias, publicações e eventos">
     <div class="trilho" tabindex="-1">
       {itens.map((d, i) => (
         <div class="quadro" role="group" aria-roledescription="quadro" aria-label={`${i + 1} de ${itens.length}`}>
           <a href={d.href} {...externo(d.href)}>
             <div class="tela">
-              {d.imagem ? <img class="foto" src={link(d.imagem)} alt={d.alt ?? ''} /> : (
+              {d.imagem ? <img class:list={['foto', { preenche: d.preenche }]} src={link(d.imagem)} alt={d.alt ?? ''} style={d.estilo} loading="lazy" /> : (
                 <>
                   <img class="simbolo" src={link('/img/simbolo-rebradh.webp')} alt="" width="500" height="365" />
                   <span class="serifa marca" aria-hidden="true">{d.marca}</span>
                 </>
               )}
             </div>
-            <div class="coluna legenda"><span class="rotulo">{junta(d.quando, d.rotulo)}</span><span class="serifa titulo">{d.titulo}</span><span class="ver">{d.acao} →</span></div>
+            <div class="coluna legenda"><span class="rotulo">{d.rotulo}</span><span class="serifa titulo">{d.titulo}</span>{d.resumo && <span class="miudo">{d.resumo}</span>}<span class="ver">{d.acao} →</span></div>
           </a>
         </div>
       ))}
@@ -64,10 +68,16 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
     const marcar = (i: number) => {
       atual = i;
       marcas.forEach((m, j) => (j === i ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current')));
-      quadros.forEach((q, j) => q.classList.toggle('ativo', j === i));
+    };
+    // Quantos quadros cabem por vez (3 no computador, 1 no celular) e até onde dá para avançar.
+    const passo = () => (quadros[1]?.offsetLeft ?? 0) - quadros[0].offsetLeft || trilho.clientWidth;
+    const posicoes = () => Math.max(1, quadros.length - Math.round(trilho.clientWidth / passo()) + 1);
+    const ajustar = () => {
+      marcas.forEach((m, j) => (m.hidden = j >= posicoes()));
+      secao.classList.toggle('cabe', posicoes() === 1);
     };
     const ir = (i: number) => {
-      const alvo = (i + quadros.length) % quadros.length;
+      const alvo = (i + posicoes()) % posicoes();
       marcar(alvo);
       trilho.scrollTo({ left: quadros[alvo].offsetLeft - quadros[0].offsetLeft, behavior: calmo.matches ? 'auto' : 'smooth' });
     };
@@ -89,40 +99,43 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
     trilho.addEventListener('scroll', () => {
       clearTimeout(espera);
       espera = window.setTimeout(() => {
-        const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
+        const i = Math.round(trilho.scrollLeft / passo());
         if (i !== atual) marcar(i);
       }, 150);
     }, { passive: true });
     new IntersectionObserver(([e]) => secao.classList.toggle('fora', !e.isIntersecting), { threshold: 0.3 }).observe(trilho);
 
+    addEventListener('resize', ajustar);
+    ajustar();
     controles.hidden = false;
     secao.classList.add('fora');
     marcar(0);
   }
 </script>
 <style>
-  .destaques { position: relative; width: 100%; max-width: 500px; background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px rgba(22, 25, 74, .12); }
-  .trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .destaques { position: relative; --v: 3; --g: 24px; }
+  .trilho { display: flex; gap: var(--g); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .trilho::-webkit-scrollbar { display: none; }
-  .quadro { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-  .quadro a { display: block; height: 100%; text-decoration: none; color: var(--azul); }
+  .quadro { flex: 0 0 calc((100% - (var(--v) - 1) * var(--g)) / var(--v)); min-width: 0; scroll-snap-align: start; background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
+  .quadro a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--azul); }
   .quadro a:focus-visible { outline-offset: -3px; }
   .tela { position: relative; aspect-ratio: 4 / 3; background: var(--azul); display: flex; align-items: center; justify-content: center; overflow: hidden; }
   /* Fotos inteiras: sem corte, sem zoom e sem nada por cima. */
   .foto { width: 100%; height: 100%; object-fit: contain; }
+  .foto.preenche { object-fit: cover; }
   .simbolo { position: absolute; right: -30px; bottom: -40px; width: 260px; height: auto; opacity: .35; }
   .marca { position: relative; color: #fff; font-size: 96px; line-height: 1; }
-  .legenda { padding: 22px 60px 22px 24px; gap: 8px; }
+  .legenda { padding: 22px 24px 24px; gap: 8px; flex: 1; }
   .rotulo { letter-spacing: .1em; }
   .titulo { font-size: 22px; line-height: 1.25; }
-  .ver { font-size: 15px; font-weight: 600; color: var(--rosa); }
+  .ver { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: var(--rosa); }
 
-  .controles { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; background: #fff; opacity: 0; pointer-events: none; }
+  .controles { position: absolute; inset: auto 60px 0 0; display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; pointer-events: none; }
   .controles:has(:focus-visible) { opacity: 1; pointer-events: auto; }
   .controles button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--azul); }
   .controles .seta { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--azul); display: grid; place-items: center; }
   .controles svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .pausinha { position: absolute; right: 14px; bottom: 14px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .pausinha { margin: 18px 0 0 auto; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; cursor: pointer; }
   .pausinha svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   @media (prefers-reduced-motion: reduce) { .pausinha { display: none; } }
   .t, .parado .p { display: none; }
@@ -133,15 +146,13 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
   .marcas i { display: block; height: 100%; background: var(--rosa); transform: scaleX(0); transform-origin: left; }
   .marcas [aria-current] i { transform: scaleX(1); }
 
+  .cabe .pausinha, .cabe .controles { display: none; }
+  @media (max-width: 1000px) { .destaques { --v: 2; } }
+  @media (max-width: 640px) { .destaques { --v: 1; } }
+
   @media (prefers-reduced-motion: no-preference) {
     .marcas [aria-current] i { animation: encher 6s linear forwards; }
     .parado .marcas i, .fora .marcas i, .destaques:hover .marcas i, .destaques:has(:focus-visible) .marcas i { animation-play-state: paused !important; }
-    .simbolo { transition: transform 6s ease-out; }
-    .ativo .simbolo { transform: scale(1.12) rotate(-3deg); }
-    .legenda > * { transition: opacity .6s ease, transform .6s ease; }
-    .destaques:has(.ativo) .quadro:not(.ativo) .legenda > * { opacity: 0; transform: translateY(14px); }
-    .ativo .titulo { transition-delay: .1s; }
-    .ativo .ver { transition-delay: .2s; }
   }
   @media (prefers-reduced-motion: reduce) { .pausa { display: none !important; } }
   @keyframes encher { from { transform: scaleX(0); } to { transform: scaleX(1); } }
