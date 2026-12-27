@@ -17,8 +17,10 @@ const { Content } = await render(noticia);
       <p>{n.resumo}</p>
     </header>
     <div class="faixa coluna corpo">
-      {n.imagem && <img src={link(n.imagem)} alt={n.imagem_alt ?? ''} />}
-      <div class="prosa"><Content /></div>
+      <div class="conteudo">
+        <div class="prosa"><Content /></div>
+        {n.imagem && <a class="figura" href={link(n.imagem)} target="_blank" rel="noopener"><img src={link(n.imagem)} alt={n.imagem_alt || 'Imagem da notícia'} /></a>}
+      </div>
       <a href={link('/noticias/')}>← Todas as notícias</a>
     </div>
   </article>
@@ -29,6 +31,13 @@ const { Content } = await render(noticia);
   h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; max-width: 900px; overflow-wrap: break-word; }
   p { font-size: 20px; line-height: 1.55; color: var(--texto); max-width: 720px; }
   .corpo { padding-block: 40px 96px; gap: 36px; }
-  .corpo > img { width: 100%; max-width: 900px; height: auto; border-radius: 8px; }
+  .conteudo { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 420px); justify-content: space-between; align-items: start; gap: 32px 56px; }
+  .conteudo > :only-child { grid-column: 1 / -1; }
+  .figura { position: sticky; top: 32px; }
+  .figura img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--linha); }
+  @media (max-width: 900px) {
+    .conteudo { grid-template-columns: minmax(0, 1fr); }
+    .figura { position: static; order: -1; max-width: 520px; }
+  }
   .corpo > a { font-weight: 600; }
 </style>

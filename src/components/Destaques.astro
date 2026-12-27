@@ -11,7 +11,7 @@ const itens: Destaque[] = [
     href: e.inscricao ?? link('/eventos/'), acao: e.inscricao ? 'Fazer inscrição' : 'Ver eventos', marca: dataCurta(e.data).slice(0, 5),
   })),
   ...noticias.filter((n) => !n.data.provisorio).slice(0, 5).map(({ id, data: n }) => ({
-    rotulo: n.categoria, selo: n.data && dataCurta(n.data), titulo: n.titulo,
+    rotulo: junta(n.categoria, n.data && dataCurta(n.data)), titulo: n.titulo,
     href: link(`/noticias/${id}/`), acao: 'Ler a notícia', imagem: n.imagem, alt: n.imagem_alt,
   })),
 ];
@@ -117,7 +117,7 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
   .quadro a { display: block; height: 100%; text-decoration: none; color: var(--azul); }
   .quadro a:focus-visible { outline-offset: -3px; }
   .tela { position: relative; aspect-ratio: 16 / 9; background: var(--azul); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .foto { width: 100%; height: 100%; object-fit: cover; }
+  .foto { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .simbolo { position: absolute; right: -30px; bottom: -40px; width: 260px; height: auto; opacity: .35; }
   .marca { position: relative; color: #fff; font-size: 96px; line-height: 1; }
   .tocar { position: relative; width: 76px; height: 76px; border-radius: 50%; background: var(--rosa); display: flex; align-items: center; justify-content: center; }
