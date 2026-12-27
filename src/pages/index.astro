@@ -1,12 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Destaques from '../components/Destaques.astro';
-import ArteRede from '../components/ArteRede.astro';
-import { cor, gts, link, programas, textoPagina } from '../lib/rede';
+import Agenda from '../components/Agenda.astro';
+import Faixas from '../components/Faixas.astro';
+import { cor, gts, link, programas, textoPagina, totalRegioes } from '../lib/rede';
 
 const { titulo, introducao } = await textoPagina('inicio');
 // O trecho entre *asteriscos* no título aparece em rosa e itálico.
 const partes = titulo.split('*');
+const numeros = [
+  ['2019', 'fundada na sede da Capes'],
+  [`${totalRegioes} regiões`, 'presença em todo o Brasil'],
+  [programas.length, 'programas de pós-graduação'],
+  [gts.length, 'Grupos de Trabalho'],
+];
 const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCompare(b.sigla, 'pt-BR'));
 ---
 <Base descricao={introducao}>
@@ -18,8 +25,13 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
         <p>{introducao}</p>
         <div class="linha botoes"><a class="botao" href={link('/a-rede/')}>Conheça a Rede <span aria-hidden="true">→</span></a></div>
       </div>
-      <div class="painel"><ArteRede /></div>
+      <div class="painel"><Agenda /></div>
     </div>
+  </section>
+
+  <section class="numeros">
+    <Faixas />
+    <div class="faixa">{numeros.map(([n, t]) => <div class="coluna"><strong>{n}</strong><span>{t}</span></div>)}</div>
   </section>
 
   <section class="faixa coluna novas">
@@ -58,6 +70,11 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
   .chamada .botoes { margin-top: 6px; }
   .painel { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
 
+  .numeros { background: var(--azul); color: #fff; }
+  .numeros .faixa { padding-block: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; }
+  .numeros .coluna { gap: 4px; }
+  .numeros strong { font-family: var(--serifa); font-size: 36px; }
+  .numeros span { font-size: 15px; font-weight: 500; opacity: .92; }
 
   .gts { padding-block: 24px 72px; gap: 40px; }
   .cabeca { gap: 12px; max-width: 700px; }
@@ -77,7 +94,8 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
   .novas { padding-block: 72px; gap: 32px; }
   @media (max-width: 560px) {
     .abertura > div { padding-block: 40px 48px; }
-      .novas { padding-block: 48px; } .gts { padding-block: 16px 48px; }
+    .numeros .faixa { grid-template-columns: 1fr 1fr; } .numeros strong { font-size: 28px; }
+    .novas { padding-block: 48px; } .gts { padding-block: 16px 48px; }
     .membros > div { padding-block: 48px; }
     .logos a { width: calc(33.33% - 8px) !important; }
   }
