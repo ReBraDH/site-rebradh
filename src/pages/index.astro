@@ -1,28 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Destaques from '../components/Destaques.astro';
-import Faixas from '../components/Faixas.astro';
-import { cor, gts, link, noticias, programas, textoPagina, totalRegioes } from '../lib/rede';
+import ArteRede from '../components/ArteRede.astro';
+import { cor, gts, link, programas, textoPagina } from '../lib/rede';
 
 const { titulo, introducao } = await textoPagina('inicio');
 // O trecho entre *asteriscos* no título aparece em rosa e itálico.
 const partes = titulo.split('*');
-const numeros = [
-  ['2019', 'fundada na sede da Capes'],
-  [`${totalRegioes} regiões`, 'presença em todo o Brasil'],
-  [programas.length, 'programas de pós-graduação'],
-  [gts.length, 'Grupos de Trabalho'],
-];
-// As duas notícias prontas mais recentes; o que a notícia não define no cartão vem dela mesma.
-const novidades = noticias.filter((n) => !n.data.provisorio).slice(0, 2).map(({ id, data: n }) => ({
-  rotulo: n.inicio.rotulo ?? n.categoria,
-  titulo: n.inicio.titulo ?? n.titulo,
-  resumo: n.inicio.resumo ?? n.resumo,
-  imagem: n.inicio.imagem ?? n.imagem,
-  livro: n.inicio.capa_de_livro,
-  href: n.inicio.link ?? link(`/noticias/${id}/`),
-  acao: n.inicio.acao ?? 'Ler a notícia',
-}));
 const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCompare(b.sigla, 'pt-BR'));
 ---
 <Base descricao={introducao}>
@@ -34,34 +18,22 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
         <p>{introducao}</p>
         <div class="linha botoes"><a class="botao" href={link('/a-rede/')}>Conheça a Rede <span aria-hidden="true">→</span></a></div>
       </div>
-      <div class="painel"><Destaques /></div>
+      <div class="painel"><ArteRede /></div>
     </div>
-  </section>
-
-  <section class="numeros">
-    <Faixas />
-    <div class="faixa">{numeros.map(([n, t]) => <div class="coluna"><strong>{n}</strong><span>{t}</span></div>)}</div>
   </section>
 
   <section class="faixa coluna novas">
     <div class="entre"><div class="coluna cabeca"><span class="olho">Notícias e publicações</span><h2>Acompanhe a ReBraDH</h2></div><div class="linha botoes"><a class="botao contorno" href={link('/noticias/')}>Todas as notícias</a><a class="botao contorno" href={link('/publicacoes/')}>Publicações</a></div></div>
-    <div class="pares">
-      {novidades.map((n) => (
-        <article class="cartao">
-          {n.imagem && <img src={link(n.imagem)} alt="" class:list={{ livro: n.livro }} loading="lazy" />}
-          <div class="coluna"><span class="rotulo">{n.rotulo}</span><h3>{n.titulo}</h3>{n.resumo && <p class="miudo">{n.resumo}</p>}<a href={n.href} aria-label={`${n.acao}: ${n.titulo}`}>{n.acao} →</a></div>
-        </article>
-      ))}
-    </div>
+    <Destaques />
   </section>
 
   <section class="faixa coluna gts">
     <div class="entre">
       <div class="coluna cabeca"><span class="olho">Grupos de Trabalho</span><h2>{gts.length} GTs, uma agenda comum de pesquisa</h2></div>
-      <a class="botao contorno" href={link('/grupos-de-trabalho/')}>Ver todos os {gts.length} GTs</a>
+      <a class="botao contorno" href={link('/grupos-de-trabalho/')}>Ver ementas e membros</a>
     </div>
     <div class="lista">
-      {gts.slice(0, 6).map((g) => <a href={link(`/grupos-de-trabalho/#gt-${g.numero}`)}><span class="num" style={`background:${cor(g.numero - 1)}`}>GT {g.numero}</span><span>{g.titulo}</span></a>)}
+      {gts.map((g) => <a href={link(`/grupos-de-trabalho/#gt-${g.numero}`)}><span class="num" style={`background:${cor(g.numero - 1)}`}>GT {g.numero}</span><span>{g.titulo}</span></a>)}
     </div>
   </section>
 
@@ -86,11 +58,6 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
   .chamada .botoes { margin-top: 6px; }
   .painel { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
 
-  .numeros { background: var(--azul); color: #fff; }
-  .numeros .faixa { padding-block: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; }
-  .numeros .coluna { gap: 4px; }
-  .numeros strong { font-family: var(--serifa); font-size: 36px; }
-  .numeros span { font-size: 15px; font-weight: 500; opacity: .92; }
 
   .gts { padding-block: 24px 72px; gap: 40px; }
   .cabeca { gap: 12px; max-width: 700px; }
@@ -108,20 +75,10 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
   @media (max-width: 480px) { .logos { gap: 12px; } .logos a { width: calc(50% - 6px); } }
 
   .novas { padding-block: 72px; gap: 32px; }
-  .pares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 24px; }
-  .pares article { display: flex; overflow: hidden; }
-  .pares img { width: 200px; flex: none; object-fit: cover; min-height: 260px; }
-  .pares .livro { object-fit: contain; background: #eeedf3; padding: 14px; }
-  .pares article > div { padding: 24px; gap: 10px; justify-content: center; }
-  h3 { font: 600 23px/1.25 var(--serifa); }
-  .pares a { font-weight: 600; font-size: 15px; }
   @media (max-width: 560px) {
     .abertura > div { padding-block: 40px 48px; }
-    .numeros .faixa { grid-template-columns: 1fr 1fr; } .numeros strong { font-size: 28px; }
-    .novas { padding-block: 48px; } .gts { padding-block: 16px 48px; }
+      .novas { padding-block: 48px; } .gts { padding-block: 16px 48px; }
     .membros > div { padding-block: 48px; }
-    .pares img { width: 120px; min-height: 0; } .pares .livro { padding: 8px; }
-    .pares article > div { padding: 16px; } h3 { font-size: 20px; }
     .logos a { width: calc(33.33% - 8px) !important; }
   }
 </style>
