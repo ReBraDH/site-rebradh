@@ -1,16 +1,12 @@
 ---
-import { dataCurta, eventosFuturos, foco, link, noticias, seminarios } from '../lib/rede';
+import { dataCurta, foco, link, noticias, seminarios } from '../lib/rede';
 
-interface Destaque { rotulo: string; titulo: string; resumo?: string; href: string; acao: string; imagem?: string; alt?: string; estilo?: string; preenche?: boolean; marca?: string }
+interface Destaque { rotulo: string; titulo: string; resumo?: string; href: string; acao: string; imagem?: string; alt?: string; estilo?: string; preenche?: boolean }
 const junta = (...t: (string | undefined)[]) => t.filter(Boolean).join(' · ');
 
-// Próximos eventos, depois as notícias prontas (a mais recente primeiro) e os seminários com foto.
+// As notícias prontas (a mais recente primeiro) e os seminários com foto. Próximos eventos ficam no quadro da agenda.
 // O que a notícia não define em "Cartão da página inicial" vem dela mesma.
 const itens: Destaque[] = [
-  ...eventosFuturos.slice(0, 2).map((e) => ({
-    rotulo: junta('Próximo evento', e.etapa, dataCurta(e.data)), titulo: e.titulo, resumo: e.descricao,
-    href: e.inscricao ?? link('/eventos/'), acao: e.inscricao ? 'Fazer inscrição' : 'Ver eventos', marca: dataCurta(e.data).slice(0, 5),
-  })),
   ...noticias.filter((n) => !n.data.provisorio).slice(0, 4).map(({ id, data: n }) => ({
     rotulo: n.inicio.rotulo ?? junta(n.categoria, n.data && dataCurta(n.data)), titulo: n.inicio.titulo ?? n.titulo, resumo: n.inicio.resumo ?? n.resumo,
     href: n.inicio.link ?? link(`/noticias/${id}/`), acao: n.inicio.acao ?? 'Ler a notícia',
@@ -30,12 +26,7 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
         <div class="quadro" role="group" aria-roledescription="quadro" aria-label={`${i + 1} de ${itens.length}`}>
           <a href={d.href} {...externo(d.href)}>
             <div class="tela">
-              {d.imagem ? <img class:list={['foto', { preenche: d.preenche }]} src={link(d.imagem)} alt={d.alt ?? ''} style={d.estilo} loading="lazy" /> : (
-                <>
-                  <img class="simbolo" src={link('/img/simbolo-rebradh.webp')} alt="" width="500" height="365" />
-                  <span class="serifa marca" aria-hidden="true">{d.marca}</span>
-                </>
-              )}
+              {d.imagem ? <img class:list={['foto', { preenche: d.preenche }]} src={link(d.imagem)} alt={d.alt ?? ''} style={d.estilo} loading="lazy" /> : <img class="simbolo" src={link('/img/simbolo-rebradh.webp')} alt="" width="500" height="365" />}
             </div>
             <div class="coluna legenda"><span class="rotulo">{d.rotulo}</span><span class="serifa titulo">{d.titulo}</span>{d.resumo && <span class="miudo">{d.resumo}</span>}<span class="ver">{d.acao} →</span></div>
           </a>
@@ -124,7 +115,6 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
   .foto { width: 100%; height: 100%; object-fit: contain; }
   .foto.preenche { object-fit: cover; }
   .simbolo { position: absolute; right: -30px; bottom: -40px; width: 260px; height: auto; opacity: .35; }
-  .marca { position: relative; color: #fff; font-size: 96px; line-height: 1; }
   .legenda { padding: 22px 24px 24px; gap: 8px; flex: 1; }
   .rotulo { letter-spacing: .1em; }
   .titulo { font-size: 22px; line-height: 1.25; }
