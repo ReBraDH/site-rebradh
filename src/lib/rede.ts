@@ -66,6 +66,13 @@ export const dataCurta = formatar({ day: '2-digit', month: '2-digit', year: 'num
 export const dia = formatar({ day: '2-digit' });
 export const mesAno = (d: Date) => `${formatar({ month: 'short' })(d).replace('.', '')} ${d.getUTCFullYear()}`;
 
+/** Quadradinho da data, em duas linhas. Sem dia confirmado, mostra só o mês ou o semestre. */
+export function quadroData(e: Evento): [string, string] {
+  if (!e.quando) return [dia(e.data), mesAno(e.data)];
+  const [mes, ano] = mesAno(e.data).split(' ');
+  return e.periodo === 'Semestre' ? [ano, e.data.getUTCMonth() < 6 ? '1º sem.' : '2º sem.'] : [mes, ano];
+}
+
 /** Título e introdução de cada página, com {programas} e {gts} trocados pelos totais atuais. */
 export async function textoPagina(id: string) {
   const pagina = (await getCollection('paginas')).find((p) => p.id === id);
