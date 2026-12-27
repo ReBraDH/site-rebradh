@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Abertura from '../components/Abertura.astro';
 import LinhaEvento from '../components/LinhaEvento.astro';
 import Provisorio from '../components/Provisorio.astro';
-import { cor, eventosFuturos, eventosRealizados, seminarios, site, textoPagina, type Evento } from '../lib/rede';
+import { cor, eventosFuturos, eventosRealizados, link, seminarios, site, textoPagina, type Evento } from '../lib/rede';
 const { nome, introducao } = await textoPagina('eventos');
 const ciclos = new Map<string, Evento[]>();
 for (const e of eventosRealizados) {
@@ -32,7 +32,7 @@ for (const e of eventosRealizados) {
     ))}
   </section>
   {seminarios.length > 0 && (
-    <section class="lilas">
+    <section class="lilas" id="seminarios">
       <div class="faixa coluna seminarios">
         <div class="coluna cabeca"><span class="olho">Eventos realizados</span><h2>Seminários Nacionais de Pesquisa Jurídica em Direitos Humanos</h2>
           <p class="apoio">O principal encontro da Rede, que reúne os programas membros para apresentar pesquisas e definir a agenda comum.</p></div>
@@ -44,6 +44,12 @@ for (const e of eventosRealizados) {
             </article>
           ))}
         </div>
+        {seminarios.filter((s) => s.fotos.length > 0).map((s) => (
+          <div class="coluna imagens">
+            <h3>{s.titulo} em imagens</h3>
+            <div class="fotos">{s.fotos.map((f) => <img src={link(f.foto)} alt={f.descricao} loading="lazy" />)}</div>
+          </div>
+        ))}
         {seminarios.some((s) => s.provisorio) && <p class="miudo">Datas e locais entre colchetes ainda serão completados. <Provisorio /></p>}
       </div>
     </section>
@@ -67,5 +73,9 @@ for (const e of eventosRealizados) {
   .numero { font-family: var(--serifa); font-size: 52px; font-weight: 700; line-height: 1; color: var(--c); }
   h3 { font-size: 18px; line-height: 1.3; }
   .grade a { font-size: 15px; font-weight: 600; margin-top: auto; }
+  .imagens { gap: 14px; margin-top: 12px; }
+  .fotos { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+  .fotos img { max-height: 340px; width: auto; border-radius: 8px; }
+  @media (max-width: 700px) { .fotos img { width: 100%; max-height: none; } }
   .quando { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--verde); }
 </style>

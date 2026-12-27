@@ -6,9 +6,9 @@
   "youtube_nome": "@ReBraDH",
   "instagram": "https://www.instagram.com/rebradh",
   "instagram_nome": "@rebradh",
-  "mastodon": "https://joinmastodon.org/pt-BR",
-  "mastodon_nome": "Mastodon (sugestão)",
-  "mastodon_provisorio": true,
+  "mastodon": "",
+  "mastodon_nome": "",
+  "mastodon_provisorio": false,
   "endereco": "UNESC, Bloco P, Sala 8\nAv. Universitária, 1105, Universitário\nCriciúma/SC · CEP 88806-000",
   "coordenacao_nota": "Eleita em setembro de 2023 · empossada em novembro de 2023"
 }

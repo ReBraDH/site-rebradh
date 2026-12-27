@@ -52,6 +52,20 @@ collections:
       - &ordem { name: ordem, label: Ordem, widget: number, value_type: int, default: 100, required: false, hint: Números menores aparecem primeiro. }
       - &provisorio { name: provisorio, label: Texto provisório, widget: boolean, default: false, required: false, hint: Mostra o selo amarelo PROVISÓRIO. Desligue quando o texto estiver pronto. Notícia provisória não passa na página inicial. }
       - &publicado { name: publicado, label: Visível no site, widget: boolean, default: true, required: false, hint: Desligue para esconder sem apagar. }
+      - name: inicio
+        label: Cartão da página inicial
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Opcional. A página inicial mostra as duas notícias mais recentes; aqui dá para encurtar os textos do cartão.'
+        fields:
+          - { name: rotulo, label: Linha verde acima do título, widget: string, required: false }
+          - { name: titulo, label: Título curto, widget: string, required: false }
+          - { name: resumo, label: Resumo curto, widget: text, required: false }
+          - { name: imagem, label: Imagem do cartão, widget: image, required: false }
+          - { name: capa_de_livro, label: A imagem é uma capa de livro, widget: boolean, default: false, required: false, hint: Mostra a capa inteira. }
+          - { name: link, label: Link do cartão, widget: string, required: false, hint: Em branco abre a notícia., pattern: ['^$|^https?://', 'Comece com https://'] }
+          - { name: acao, label: Texto do link, widget: string, required: false }
       - { name: body, label: Texto completo, widget: markdown }
 
   - name: eventos
@@ -75,7 +89,10 @@ collections:
       - { name: local, label: Local, widget: string, required: false }
       - { name: descricao, label: Descrição, widget: text, required: false }
       - { name: inscricao, label: Link de inscrição, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
-      - { name: gravacao, label: Link da gravação, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - { name: gravacao, label: Link da gravação, widget: string, required: false, hint: Use o endereço do vídeo e não o do canal., pattern: ['^$|^https?://', 'Comece com https://'] }
+      - { name: capa, label: Capa do vídeo, widget: image, required: false, hint: Com capa e gravação o evento entra na galeria de vídeos da página inicial. }
+      - { name: duracao, label: Duração do vídeo, widget: string, required: false, hint: 'Exemplo: 1:11:30' }
+      - { name: painel, label: Painel, widget: string, required: false, hint: 'Exemplo: Painel 2' }
       - *ordem
       - *publicado
 
@@ -96,6 +113,15 @@ collections:
       - { name: local, label: Local, widget: string }
       - { name: descricao, label: Descrição, widget: text, required: false }
       - { name: link, label: Página do seminário, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - name: fotos
+        label: Fotos
+        label_singular: Foto
+        widget: list
+        required: false
+        hint: A primeira foto aparece no carrossel da página inicial. As fotos são mostradas inteiras, sem corte.
+        fields:
+          - { name: foto, label: Foto, widget: image }
+          - { name: descricao, label: Descrição da foto, widget: string, hint: Descreva a foto para quem usa leitor de tela. }
       - *ordem
       - *provisorio
       - *publicado

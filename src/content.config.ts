@@ -27,6 +27,11 @@ const noticias = defineCollection({
     ordem,
     provisorio,
     publicado,
+    // Textos mais curtos para o cartão da página inicial; o que faltar vem da própria notícia.
+    inicio: z.preprocess((v) => v ?? {}, z.object({
+      rotulo: texto, titulo: texto, resumo: texto, imagem: texto, link: url, acao: texto,
+      capa_de_livro: z.preprocess(vazio, z.boolean().default(false)),
+    })),
   }),
 });
 
@@ -42,6 +47,9 @@ const eventos = defineCollection({
     descricao: texto,
     inscricao: url,
     gravacao: url,
+    painel: texto,
+    capa: texto,
+    duracao: texto,
     ordem,
     publicado,
   }),
@@ -56,6 +64,7 @@ const seminarios = defineCollection({
     local: z.string(),
     descricao: texto,
     link: url,
+    fotos: z.preprocess((v) => v ?? [], z.array(z.object({ foto: z.string(), descricao: z.string() }))),
     ordem,
     provisorio,
     publicado,

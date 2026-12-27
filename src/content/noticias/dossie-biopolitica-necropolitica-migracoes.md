@@ -9,6 +9,11 @@ destaque: true
 ordem: 1
 provisorio: false
 publicado: true
+inicio:
+  rotulo: Dossiê · em avaliação
+  titulo: Biopolítica, necropolítica e migrações
+  resumo: "Sairá na Revista Direitos Humanos e Sociedade, do PPGD/UNESC, com publicação prevista para julho de 2027."
+  imagem: /uploads/noticias/dossie-biopolitica-ilustracao.jpg
 ---
 
 A Revista Direitos Humanos e Sociedade (RDHS), do Programa de Pós-Graduação em Direito da UNESC, prepara o dossiê temático *Biopolítica, necropolítica e migrações: governamentalidades, fronteiras e a gestão da vida e da morte*. A iniciativa está vinculada à Rede Brasileira de Pesquisa Jurídica em Direitos Humanos (ReBraDH).

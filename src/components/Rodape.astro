@@ -6,20 +6,19 @@ import { MENU, link, site } from '../lib/rede';
 <footer>
   <Faixas />
   <div class="faixa grade">
-    <div class="coluna"><span class="nome">REBRA<span style="color:#FF5A78">D</span><span style="color:#3CC4B6">H</span></span><p>Rede Brasileira de Pesquisa Jurídica em Direitos Humanos. Desde setembro de 2019, presente nas 5 regiões do Brasil.</p></div>
+    <div class="coluna"><span class="nome">REBRA<span style="color:#FF5A78">D</span><span style="color:#3CC4B6">H</span></span><p>Rede Brasileira de Pesquisa Jurídica em Direitos Humanos. Fundada em setembro de 2019.</p></div>
     <nav class="coluna menu" aria-label="Rodapé"><span class="titulo">Navegação</span>{MENU.map((m) => <a href={link(m.href)}>{m.rotulo}</a>)}</nav>
-    <div class="coluna"><span class="titulo">Acompanhe</span>
-      <a href={site.youtube}>YouTube: {site.youtube_nome}</a>
-      <a href={site.instagram}>Instagram: {site.instagram_nome}</a>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
+    <div class="coluna"><span class="titulo">Redes e contato</span>
+      <a class="canal" href={site.youtube}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" /><path d="M10 9l5 3-5 3z" fill="currentColor" /></svg>YouTube: {site.youtube_nome}</a>
+      <a class="canal" href={site.instagram}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" /></svg>Instagram: {site.instagram_nome}</a>
+      <a class="canal" href={`mailto:${site.email}`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>{site.email}</a>
       {site.mastodon && <a href={site.mastodon}>{site.mastodon_nome} {site.mastodon_provisorio && <Provisorio />}</a>}
     </div>
     <div class="coluna"><span class="titulo">Internet livre</span>
       <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">Licença Creative Commons BY 4.0</a>
-      <a href="https://github.com/rebradh/site-rebradh">Código aberto no GitHub</a>
       <span class="suave">Este site não usa rastreadores nem cookies de publicidade.</span></div>
   </div>
-  <div class="faixa final"><span>Conteúdo sob licença CC BY 4.0, salvo indicação em contrário.</span><span>Feito com Astro · hospedado no GitHub Pages</span></div>
+  <div class="faixa final"><span>Conteúdo sob licença CC BY 4.0, salvo indicação em contrário.</span></div>
 </footer>
 <style>
   footer { background: var(--azul); color: #fff; font-size: 15px; }
@@ -34,4 +33,6 @@ import { MENU, link, site } from '../lib/rede';
   a:hover { color: var(--amarelo); }
   .menu a { text-decoration: none; }
   .final { padding-block: 20px 32px; border-top: 1px solid rgba(255, 255, 255, .2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; opacity: .85; }
+  .canal { display: flex; align-items: center; gap: 10px; }
+  .canal svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 </style>
