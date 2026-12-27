@@ -1,8 +1,12 @@
 numero: "III"
 titulo: "III Seminário Nacional"
-quando: "2025"
+quando: "5 a 7 ago 2024"
 local: "PUC-Campinas, Campinas/SP"
-descricao: "Coorganizado pelo PPGD/PUC-Campinas."
+descricao: "Coorganizado pelo PPGD/PUC-Campinas, em formato presencial e virtual, junto com o V Congresso de Direito Internacional PUC-Campinas e OEA."
+link: "https://www.even3.com.br/e/v-congresso-de-direito-internacional-puc-campinas-e-oea-direitos-humanos-diversidades-e-vulnerabilidades-460462"
 ordem: 2
 provisorio: false
 publicado: true
+fotos:
+  - foto: /uploads/seminarios/iii-seminario-arte.png
+    descricao: "Arte de divulgação do V Congresso de Direito Internacional PUC-Campinas e OEA e do III Seminário Nacional de Pesquisa Jurídica em Direitos Humanos, evento gratuito, dias 5, 6 e 7 de agosto"
