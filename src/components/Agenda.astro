@@ -28,7 +28,6 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
             <div class="coluna">
               <h3>{e.titulo}</h3>
               <span class="miudo">{[e.quando, e.formato, e.local].filter(Boolean).join(' · ')}</span>
-              {e.descricao && <span class="miudo">{e.descricao}</span>}
               {(e.inscricao || !e.quando) && <a href={href} {...externo(href)} aria-label={`${e.inscricao ? 'Fazer inscrição' : 'Saiba mais'}: ${e.titulo}`}>{e.inscricao ? 'Fazer inscrição' : 'Saiba mais'} →</a>}
             </div>
           </li>
