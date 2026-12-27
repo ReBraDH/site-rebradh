@@ -41,6 +41,7 @@ const eventos = defineCollection({
     titulo: z.string(),
     data: z.coerce.date(),
     quando: texto,
+    periodo: z.enum(['Mês', 'Semestre']).nullish().transform((v) => v ?? 'Mês'),
     etapa: texto,
     ciclo: texto,
     formato: texto,

@@ -1,5 +1,5 @@
 ---
-import { dataCurta, dia, eventosFuturos, link, mesAno } from '../lib/rede';
+import { dataCurta, eventosFuturos, link, quadroData } from '../lib/rede';
 
 // Até três próximas atividades; as que já passaram saem sozinhas e vão para a página Eventos.
 const proximas = eventosFuturos.slice(0, 3);
@@ -17,13 +17,13 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
     <ul>
       {proximas.map((e) => {
         const href = e.inscricao ?? link('/eventos/');
-        const [mesEvento, anoEvento] = mesAno(e.data).split(' ');
+        const [cima, baixo] = quadroData(e);
         return (
           <li>
             {e.quando ? (
-              <time class="data" datetime={e.data.toISOString().slice(0, 7)}><strong>{mesEvento}</strong><span>{anoEvento}</span></time>
+              <div class:list={['data', { ano: e.periodo === 'Semestre' }]}><strong>{cima}</strong><span>{baixo}</span></div>
             ) : (
-              <time class="data" datetime={e.data.toISOString().slice(0, 10)} aria-label={dataCurta(e.data)}><strong>{dia(e.data)}</strong><span>{mesAno(e.data)}</span></time>
+              <time class="data" datetime={e.data.toISOString().slice(0, 10)} aria-label={dataCurta(e.data)}><strong>{cima}</strong><span>{baixo}</span></time>
             )}
             <div class="coluna">
               <h3>{e.titulo}</h3>

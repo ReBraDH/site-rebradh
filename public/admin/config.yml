@@ -84,6 +84,7 @@ collections:
       - { name: titulo, label: Título, widget: string }
       - { name: data, label: Data do evento, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD }
       - { name: quando, label: Data a confirmar, widget: string, required: false, hint: 'Só para evento sem dia certo. Exemplo: 1ª quinzena, data a confirmar. O site mostra o mês e este texto no lugar do dia. Em Data do evento, ponha o último dia do período, porque o evento sai do site depois dele. Quando o dia for confirmado, acerte a data e apague este campo.' }
+      - { name: periodo, label: Período no quadradinho, widget: select, options: [Mês, Semestre], default: Mês, required: false, hint: Só vale quando Data a confirmar está preenchido. }
       - { name: etapa, label: Etapa, widget: string, required: false, hint: 'Exemplo: Etapa IV' }
       - { name: ciclo, label: Ciclo, widget: string, required: false, default: I Ciclo de Workshops Quadrienal 2025–2028, hint: Eventos com o mesmo ciclo aparecem juntos. Deixe em branco para eventos avulsos. }
       - { name: formato, label: Formato, widget: select, options: [Online, Presencial, Híbrido], default: Online, required: false }
