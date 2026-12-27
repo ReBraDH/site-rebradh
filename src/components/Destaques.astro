@@ -33,13 +33,16 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
         </div>
       ))}
     </div>
-    {itens.length > 1 && <button type="button" class="pausinha" aria-label="Pausar a passagem automática"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12" /><path class="t" d="M9 6l9 6-9 6z" /></svg></button>}
+    {itens.length > 1 && (
+      <div class="botoes">
+        <button type="button" class="seta volta" data-passo="-1" aria-label="Quadro anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" class="pausinha" aria-label="Pausar a passagem automática"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12" /><path class="t" d="M9 6l9 6-9 6z" /></svg></button>
+        <button type="button" class="seta avanca" data-passo="1" aria-label="Próximo quadro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+    )}
     {itens.length > 1 && (
       <div class="controles" hidden>
-        <button type="button" class="seta" data-passo="-1" aria-label="Quadro anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
         <div class="marcas">{itens.map((d, i) => <button type="button" data-ir={i} aria-label={`Mostrar quadro ${i + 1}: ${d.titulo}`}><span><i /></span></button>)}</div>
-        <button type="button" class="seta" data-passo="1" aria-label="Próximo quadro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
-        <button type="button" class="seta pausa" aria-label="Pausar a passagem automática"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12" /><path class="t" d="M9 6l9 6-9 6z" /></svg></button>
       </div>
     )}
   </section>
@@ -51,7 +54,7 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
     const trilho = secao.querySelector<HTMLElement>('.trilho')!;
     const quadros = [...secao.querySelectorAll<HTMLElement>('.quadro')];
     const marcas = [...secao.querySelectorAll<HTMLElement>('[data-ir]')];
-    const pausa = secao.querySelector<HTMLElement>('.pausa')!;
+    const pausa = secao.querySelector<HTMLElement>('.pausinha')!;
     const calmo = matchMedia('(prefers-reduced-motion: reduce)');
     let atual = 0;
     let espera = 0;
@@ -74,17 +77,16 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
     };
     const parar = (sim: boolean) => {
       secao.classList.toggle('parado', sim);
-      secao.querySelector('.pausinha')!.setAttribute('aria-label', sim ? 'Retomar a passagem automática' : 'Pausar a passagem automática');
       pausa.setAttribute('aria-label', sim ? 'Retomar a passagem automática' : 'Pausar a passagem automática');
     };
 
     // A barrinha do quadro atual marca o tempo; quando enche, passa para o próximo.
     // Com o mouse em cima, foco no teclado ou fora da tela, o CSS congela a barrinha.
-    // Os botões ficam ocultos e só aparecem para quem navega pelo teclado.
+    // As marcas e o botão de pausa ficam ocultos e só aparecem para quem navega pelo teclado.
+    // Quem usa as setas passa a comandar: a troca automática para de vez.
     controles.addEventListener('animationend', () => ir(atual + 1));
     marcas.forEach((m, i) => m.addEventListener('click', () => ir(i)));
-    secao.querySelectorAll<HTMLElement>('[data-passo]').forEach((b) => b.addEventListener('click', () => ir(atual + Number(b.dataset.passo))));
-    secao.querySelector('.pausinha')!.addEventListener('click', () => parar(!secao.classList.contains('parado')));
+    secao.querySelectorAll<HTMLElement>('[data-passo]').forEach((b) => b.addEventListener('click', () => { parar(true); ir(atual + Number(b.dataset.passo)); }));
     pausa.addEventListener('click', () => parar(!secao.classList.contains('parado')));
     // Quem arrasta com o dedo também muda o quadro atual.
     trilho.addEventListener('scroll', () => {
@@ -120,13 +122,18 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
   .titulo { font-size: 22px; line-height: 1.25; }
   .ver { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: var(--rosa); }
 
-  .controles { position: absolute; inset: auto 60px 0 0; display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; pointer-events: none; }
+  .controles { position: absolute; inset: 100% 0 auto 0; display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; pointer-events: none; }
   .controles:has(:focus-visible) { opacity: 1; pointer-events: auto; }
   .controles button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--azul); }
-  .controles .seta { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--azul); display: grid; place-items: center; }
-  .controles svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .pausinha { margin: 18px 0 0 auto; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; cursor: pointer; }
-  .pausinha svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .botoes button { border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .botoes svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .pausinha { position: absolute; right: 0; top: calc(100% + 6px); width: 34px; height: 34px; background: var(--azul); color: #fff; opacity: 0; pointer-events: none; }
+  .pausinha:focus-visible { opacity: 1; pointer-events: auto; }
+  /* Uma seta de cada lado, na margem da página, sem cobrir fotos nem textos. */
+  .botoes .seta { position: absolute; top: 50%; width: 46px; height: 46px; border: 1.5px solid var(--azul); background: #fff; color: var(--azul); translate: 0 -50%; }
+  .botoes .seta:hover { background: var(--azul); color: #fff; }
+  .volta { right: calc(100% + 16px); }
+  .avanca { left: calc(100% + 16px); }
   @media (prefers-reduced-motion: reduce) { .pausinha { display: none; } }
   .t, .parado .p { display: none; }
   .parado .t { display: inline; }
@@ -136,14 +143,20 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
   .marcas i { display: block; height: 100%; background: var(--rosa); transform: scaleX(0); transform-origin: left; }
   .marcas [aria-current] i { transform: scaleX(1); }
 
-  .cabe .pausinha, .cabe .controles { display: none; }
+  .cabe .botoes, .cabe .controles { display: none; }
+  /* Sem margem sobrando (tablet e celular), as setas descem para baixo dos quadros. */
+  @media (max-width: 1340px) {
+    .botoes { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+    .botoes .seta { position: static; translate: none; }
+  }
   @media (max-width: 1000px) { .destaques { --v: 2; } }
   @media (max-width: 640px) { .destaques { --v: 1; } }
 
   @media (prefers-reduced-motion: no-preference) {
     .marcas [aria-current] i { animation: encher 6s linear forwards; }
-    .parado .marcas i, .fora .marcas i, .destaques:hover .marcas i, .destaques:has(:focus-visible) .marcas i { animation-play-state: paused !important; }
+    .parado .marcas i, .fora .marcas i, .destaques:has(:focus-visible) .marcas i { animation-play-state: paused !important; }
+    /* Só onde há mouse: no celular, o toque deixaria o carrossel parado. */
+    @media (hover: hover) { .destaques:hover .marcas i { animation-play-state: paused !important; } }
   }
-  @media (prefers-reduced-motion: reduce) { .pausa { display: none !important; } }
   @keyframes encher { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 </style>
