@@ -3,6 +3,9 @@ import { dataCurta, dia, eventosFuturos, link, mesAno } from '../lib/rede';
 
 // Até três próximas atividades; as que já passaram saem sozinhas e vão para a página Eventos.
 const proximas = eventosFuturos.slice(0, 3);
+// Sem atividade marcada, o quadro mostra o ano. Em dezembro já anuncia o ano seguinte.
+const [ano, mes] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()).split('-').map(Number);
+const anoAgenda = mes === 12 ? ano + 1 : ano;
 const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', rel: 'noopener' } : {});
 ---
 <section class="agenda" aria-labelledby="titulo-agenda">
@@ -27,29 +30,34 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
       })}
     </ul>
   ) : (
-    <p>As próximas atividades da Rede serão divulgadas aqui.</p>
+    <ul>
+      <li>
+        <div class="data ano"><strong>{anoAgenda}</strong><span>em breve</span></div>
+        <div class="coluna"><h3>Próximas atividades da Rede</h3><span class="miudo">Datas e locais serão divulgados aqui.</span></div>
+      </li>
+    </ul>
   )}
-  <a class="todas" href={link('/eventos/')}>{proximas.length > 0 ? 'Ver todas as atividades' : 'Ver atividades já realizadas'} →</a>
+  <a class="todas" href={link('/eventos/')}>Ver todas as atividades →</a>
 </section>
 <style>
   .agenda { width: 100%; max-width: 480px; background: #fff; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; box-shadow: 0 12px 32px rgba(22, 25, 74, .1); }
   .topo { display: flex; align-items: center; gap: 14px; padding: 22px 28px; background: var(--azul); color: #fff; }
   .topo svg { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--amarelo); stroke-width: 2; stroke-linecap: round; }
   h2 { font-size: 26px; line-height: 1.2; color: #fff; }
-  p { padding: 36px 28px; font-size: 19px; line-height: 1.55; color: var(--texto); }
   ul { list-style: none; margin: 0; padding: 0 28px; }
   li { display: flex; gap: 20px; padding-block: 24px; }
   li + li { border-top: 1px solid var(--linha); }
   .data { flex: 0 0 78px; align-self: flex-start; display: flex; flex-direction: column; align-items: center; padding: 10px 4px; border-radius: 8px; background: var(--lilas); color: var(--azul); }
   .data strong { font-family: var(--serifa); font-size: 32px; line-height: 1.1; }
+  .ano strong { font-size: 27px; line-height: 1.25; }
   .data span { font-size: 13px; font-weight: 600; }
-  li > div { gap: 8px; min-width: 0; }
+  li > .coluna { gap: 8px; min-width: 0; }
   h3 { font: 600 20px/1.3 var(--serifa); }
   li a, .todas { font-size: 15px; font-weight: 600; }
   .todas { display: block; padding: 16px 28px; border-top: 1px solid var(--linha); }
   @media (max-width: 560px) {
     .agenda { max-width: none; }
     .topo { padding: 18px 20px; } h2 { font-size: 23px; }
-    p { padding: 28px 20px; font-size: 18px; } ul { padding: 0 20px; } li { gap: 16px; } .todas { padding-inline: 20px; }
+    ul { padding: 0 20px; } li { gap: 16px; } .todas { padding-inline: 20px; }
   }
 </style>
