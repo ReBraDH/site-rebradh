@@ -40,9 +40,10 @@ const eventos = defineCollection({
   schema: z.object({
     titulo: z.string(),
     data: z.coerce.date(),
+    quando: texto,
     etapa: texto,
     ciclo: texto,
-    formato: z.string(),
+    formato: texto,
     local: texto,
     descricao: texto,
     inscricao: url,

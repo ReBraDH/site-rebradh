@@ -56,7 +56,8 @@ export const eventosFuturos = eventos
   .filter((e) => e.data >= hoje)
   .sort((a, b) => a.data.getTime() - b.data.getTime() || a.ordem - b.ordem);
 export const eventosRealizados = eventos
-  .filter((e) => e.data < hoje)
+  // Quem ficou sem dia confirmado não vira "realizado" sozinho.
+  .filter((e) => e.data < hoje && !e.quando)
   .sort((a, b) => b.data.getTime() - a.data.getTime() || a.ordem - b.ordem);
 
 const formatar = (opcoes: Intl.DateTimeFormatOptions) => (d: Date) =>

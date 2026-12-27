@@ -2,11 +2,13 @@
 import { cor, dia, mesAno, type Evento } from '../lib/rede';
 interface Props { evento: Evento; indice: number; futuro?: boolean }
 const { evento: e, indice, futuro = false } = Astro.props;
-const detalhes = [e.etapa, futuro ? 'Agendado' : 'Realizado', e.formato, e.local].filter(Boolean).join(' · ');
+const detalhes = [e.etapa, e.quando ?? (futuro ? 'Agendado' : 'Realizado'), e.formato, e.local].filter(Boolean).join(' · ');
+// Sem dia confirmado, o quadradinho mostra só o mês e o ano.
+const [mes, ano] = mesAno(e.data).split(' ');
 const acao = futuro ? { href: e.inscricao, texto: 'Fazer inscrição' } : { href: e.gravacao, texto: 'Assistir a gravação' };
 ---
 <article class="linha">
-  <div class="data" style={`background:${cor(indice)}`}><span class="dia">{dia(e.data)}</span><span class="mes">{mesAno(e.data)}</span></div>
+  <div class="data" style={`background:${cor(indice)}`}><span class="dia">{e.quando ? mes : dia(e.data)}</span><span class="mes">{e.quando ? ano : mesAno(e.data)}</span></div>
   <div class="coluna"><span class="rotulo">{detalhes}</span><h3>{e.titulo}</h3>{e.descricao && <p class="miudo">{e.descricao}</p>}</div>
   {acao.href && <a href={acao.href}>{acao.texto}</a>}
 </article>
