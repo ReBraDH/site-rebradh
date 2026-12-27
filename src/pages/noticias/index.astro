@@ -18,7 +18,7 @@ const quando = (d?: Date) => (d ? dataCurta(d) : '[dd/mm/aaaa]');
         <div class="coluna">
           <span class="olho">Em destaque</span>
           <h2>{destaque.data.titulo}</h2>
-          <p class="apoio">{destaque.data.resumo} {destaque.data.provisorio && <Provisorio />}</p>
+          {(destaque.data.resumo || destaque.data.provisorio) && <p class="apoio">{destaque.data.resumo} {destaque.data.provisorio && <Provisorio />}</p>}
           {(destaque.data.data || destaque.data.provisorio) && <span class="data">{quando(destaque.data.data)}</span>}
           <a href={link(`/noticias/${destaque.id}/`)}>Ler a notícia completa →</a>
         </div>
@@ -34,7 +34,7 @@ const quando = (d?: Date) => (d ? dataCurta(d) : '[dd/mm/aaaa]');
           <div class="coluna">
             <span class="rotulo"><span>{n.categoria}</span>{(n.data || n.provisorio) && <span class="cinza">{quando(n.data)}</span>}</span>
             <h3>{n.titulo} {n.provisorio && !provisorias && <Provisorio />}</h3>
-            <p class="miudo">{n.resumo}</p>
+            {n.resumo && <p class="miudo">{n.resumo}</p>}
             <a href={link(`/noticias/${id}/`)} aria-label={`Ler mais: ${n.titulo}`}>Ler mais →</a>
           </div>
         </article>

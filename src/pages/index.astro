@@ -49,7 +49,7 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
       {novidades.map((n) => (
         <article class="cartao">
           {n.imagem && <img src={link(n.imagem)} alt="" class:list={{ livro: n.livro }} loading="lazy" />}
-          <div class="coluna"><span class="rotulo">{n.rotulo}</span><h3>{n.titulo}</h3><p class="miudo">{n.resumo}</p><a href={n.href} aria-label={`${n.acao}: ${n.titulo}`}>{n.acao} →</a></div>
+          <div class="coluna"><span class="rotulo">{n.rotulo}</span><h3>{n.titulo}</h3>{n.resumo && <p class="miudo">{n.resumo}</p>}<a href={n.href} aria-label={`${n.acao}: ${n.titulo}`}>{n.acao} →</a></div>
         </article>
       ))}
     </div>

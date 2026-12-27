@@ -19,7 +19,7 @@ const noticias = defineCollection({
     titulo: z.string(),
     categoria: z.string(),
     data,
-    resumo: z.string(),
+    resumo: texto,
     imagem: texto,
     imagem_alt: texto,
     imagem_foco: z.preprocess(vazio, z.enum(['Topo', 'Centro', 'Base']).default('Topo')),

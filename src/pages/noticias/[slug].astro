@@ -9,12 +9,12 @@ const { noticia } = Astro.props;
 const n = noticia.data;
 const { Content } = await render(noticia);
 ---
-<Base titulo={n.titulo} descricao={n.resumo} imagem={n.imagem}>
+<Base titulo={n.titulo} descricao={n.resumo ?? n.titulo} imagem={n.imagem}>
   <article>
     <header class="faixa coluna">
       <span class="rotulo">{[n.categoria, n.data ? dataCurta(n.data) : n.provisorio && '[dd/mm/aaaa]'].filter(Boolean).join(' · ')} {n.provisorio && <Provisorio />}</span>
       <h1>{n.titulo}</h1>
-      <p>{n.resumo}</p>
+      {n.resumo && <p>{n.resumo}</p>}
     </header>
     <div class="faixa coluna corpo">
       <div class="conteudo">
