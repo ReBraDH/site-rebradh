@@ -8,9 +8,11 @@ interface Props { noticia: Noticia }
 const { noticia } = Astro.props;
 const n = noticia.data;
 const { Content } = await render(noticia);
+// Se a imagem da capa já está no meio do texto, não repete ao lado.
+const imagemNoTexto = !!n.imagem && !!noticia.body?.includes(n.imagem);
 ---
 <Base titulo={n.titulo} descricao={n.resumo ?? n.titulo} imagem={n.imagem}>
-  <article>
+  <article class:list={{ unica: imagemNoTexto }}>
     <header class="faixa coluna">
       <span class="rotulo">{[n.categoria, n.data ? dataCurta(n.data) : n.provisorio && '[dd/mm/aaaa]'].filter(Boolean).join(' · ')} {n.provisorio && <Provisorio />}</span>
       <h1>{n.titulo}</h1>
@@ -19,7 +21,7 @@ const { Content } = await render(noticia);
     <div class="faixa coluna corpo">
       <div class="conteudo">
         <div class="prosa"><Content /></div>
-        {n.imagem && <a class="figura" href={link(n.imagem)} target="_blank" rel="noopener"><img src={link(n.imagem)} alt={n.imagem_alt || 'Imagem da notícia'} /></a>}
+        {n.imagem && !imagemNoTexto && <a class="figura" href={link(n.imagem)} target="_blank" rel="noopener"><img src={link(n.imagem)} alt={n.imagem_alt || 'Imagem da notícia'} /></a>}
       </div>
       <a href={link('/noticias/')}>← Todas as notícias</a>
     </div>
@@ -40,4 +42,9 @@ const { Content } = await render(noticia);
     .figura { position: static; order: -1; max-width: 520px; }
   }
   .corpo > a { font-weight: 600; }
+  /* Fotos no meio do texto: uma coluna só, no centro da página. */
+  .unica > .faixa { max-width: 900px; }
+  .unica .prosa { max-width: none; }
+  .prosa :global(img) { display: block; width: 100%; }
+  .prosa :global(p:has(> img) + p:has(> em:only-child)) { margin-top: .6em; font-size: 15px; color: var(--texto); }
 </style>
