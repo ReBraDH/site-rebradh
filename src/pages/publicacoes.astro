@@ -49,10 +49,13 @@ const juntar = (...t: (string | undefined | false)[]) => t.filter(Boolean).join(
           {dossies.map((d) => (
             <article class="cartao coluna">
               <span class="rotulo roxo">{juntar('Dossiê', d.gt && `GT ${d.gt}`, d.ano)}</span>
+              {d.situacao === 'Em andamento' && <span class="andamento">Em andamento</span>}
               <h3>{d.titulo} {d.provisorio && !dossiesProvisorios && <Provisorio />}</h3>
-              <span class="miudo">Publicado na {[d.revista, d.instituicao].filter(Boolean).join(', ')}</span>
+              <span class="miudo">{d.situacao === 'Publicado' ? 'Publicado na' : 'A ser publicado na'} {[d.revista, d.instituicao].filter(Boolean).join(', ')}</span>
               <span class="miudo">Organização: {d.organizacao}</span>
-              {d.link && <a href={d.link}>Acessar o dossiê →</a>}
+              {d.situacao === 'Em andamento' && d.previsao && <span class="miudo"><strong>{d.previsao}</strong></span>}
+              {d.noticia && <a href={link(`/noticias/${d.noticia}/`)}>Ler a notícia →</a>}
+              {d.link && <a href={d.link} target="_blank" rel="noopener">{d.situacao === 'Publicado' ? 'Acessar o dossiê' : 'Ver a chamada na revista'} →</a>}
             </article>
           ))}
         </div>
@@ -93,6 +96,7 @@ const juntar = (...t: (string | undefined | false)[]) => t.filter(Boolean).join(
   .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
   .grade article { gap: 10px; padding: 26px; }
   .grade h3 { font-size: 22px; }
+  .andamento { align-self: flex-start; background: var(--verde); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
   .rotulo.roxo { color: var(--roxo); }
   .grade a { font-size: 15px; font-weight: 600; margin-top: 4px; }
   .convite { align-items: center; justify-content: space-between; gap: 20px; background: var(--azul); color: #fff; border-radius: 8px; padding: 32px 36px; }

@@ -140,7 +140,10 @@ collections:
       - { name: revista, label: Revista, widget: string }
       - { name: instituicao, label: Instituição da revista, widget: string, required: false }
       - { name: organizacao, label: Organização, widget: string }
-      - { name: link, label: Link do dossiê, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
+      - { name: situacao, label: Situação, widget: select, options: [Em andamento, Publicado], default: Em andamento }
+      - { name: previsao, label: Andamento, widget: string, required: false, hint: 'Só aparece enquanto está em andamento. Exemplo: Publicação prevista para julho de 2027.' }
+      - { name: noticia, label: Notícia sobre o dossiê, widget: relation, collection: noticias, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false }
+      - { name: link, label: Link do dossiê ou da chamada, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
       - *ordem
       - *provisorio
       - *publicado
