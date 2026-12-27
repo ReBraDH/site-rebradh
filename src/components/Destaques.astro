@@ -4,7 +4,7 @@ import { dataCurta, eventosFuturos, link, seminarios } from '../lib/rede';
 interface Destaque { rotulo: string; quando: string; titulo: string; href: string; acao: string; imagem?: string; alt?: string; marca?: string }
 const junta = (...t: (string | undefined)[]) => t.filter(Boolean).join(' · ');
 
-// Só eventos: primeiro os próximos, depois os seminários que já têm foto. Os workshops ficam na galeria de vídeos.
+// Só eventos: primeiro os próximos, depois os seminários que já têm foto.
 const realizados = seminarios.filter((s) => !s.provisorio);
 const comFoto = realizados.filter((s) => s.fotos.length > 0);
 const itens: Destaque[] = [

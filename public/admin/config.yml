@@ -90,9 +90,6 @@ collections:
       - { name: descricao, label: Descrição, widget: text, required: false }
       - { name: inscricao, label: Link de inscrição, widget: string, required: false, pattern: ['^$|^https?://', 'Comece com https://'] }
       - { name: gravacao, label: Link da gravação, widget: string, required: false, hint: Use o endereço do vídeo e não o do canal., pattern: ['^$|^https?://', 'Comece com https://'] }
-      - { name: capa, label: Capa do vídeo, widget: image, required: false, hint: Com capa e gravação o evento entra na galeria de vídeos da página inicial. }
-      - { name: duracao, label: Duração do vídeo, widget: string, required: false, hint: 'Exemplo: 1:11:30' }
-      - { name: painel, label: Painel, widget: string, required: false, hint: 'Exemplo: Painel 2' }
       - *ordem
       - *publicado
 
