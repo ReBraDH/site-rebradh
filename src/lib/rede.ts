@@ -42,6 +42,8 @@ export const seminarios = (await getCollection('seminarios', (s) => s.data.publi
 export const noticias = (await getCollection('noticias', (n) => n.data.publicado)).sort(
   (a, b) => (b.data.data?.getTime() ?? 0) - (a.data.data?.getTime() ?? 0) || porOrdem(a, b),
 );
+/** Parte da imagem que fica visível quando o cartão precisa cortá-la. */
+export const foco = (n: { imagem_foco: 'Topo' | 'Centro' | 'Base' }) => `object-position: ${{ Topo: 'top', Centro: 'center', Base: 'bottom' }[n.imagem_foco]}`;
 export type Noticia = CollectionEntry<'noticias'>;
 
 export const totalRegioes = new Set(programas.map((p) => p.regiao)).size;

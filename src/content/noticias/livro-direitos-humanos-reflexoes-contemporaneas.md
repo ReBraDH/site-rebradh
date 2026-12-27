@@ -3,7 +3,8 @@ titulo: "Livro da ReBraDH reúne pesquisas sobre direitos humanos e está dispon
 categoria: Publicação
 data: 2026-12-21
 resumo: "“Direitos humanos: reflexões contemporâneas, volume 1” traz nove capítulos sobre vulnerabilidades sociais, Estado e democracia e políticas públicas de segurança."
-imagem: /uploads/livros/noticia-direitos-humanos-reflexoes-contemporaneas.webp
+imagem: /uploads/livros/direitos-humanos-reflexoes-contemporaneas-v1.webp
+imagem_foco: Centro
 imagem_alt: "Capa do livro Direitos humanos: reflexões contemporâneas, volume 1, com duas mãos pintadas de azul e amarelo em um aperto de mãos"
 destaque: true
 ordem: 1

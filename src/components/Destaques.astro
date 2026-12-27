@@ -1,7 +1,7 @@
 ---
-import { dataCurta, eventosFuturos, eventosRealizados, link, noticias, seminarios } from '../lib/rede';
+import { dataCurta, eventosFuturos, eventosRealizados, foco, link, noticias, seminarios } from '../lib/rede';
 
-interface Destaque { rotulo: string; selo?: string; titulo: string; href: string; acao: string; imagem?: string; alt?: string; marca?: string }
+interface Destaque { rotulo: string; selo?: string; titulo: string; href: string; acao: string; imagem?: string; alt?: string; enquadre?: string; marca?: string }
 const junta = (...t: (string | undefined)[]) => t.filter(Boolean).join(' · ');
 
 // Primeiro o próximo evento e as notícias prontas (as marcadas como provisórias ficam de fora).
@@ -12,7 +12,7 @@ const itens: Destaque[] = [
   })),
   ...noticias.filter((n) => !n.data.provisorio).slice(0, 5).map(({ id, data: n }) => ({
     rotulo: junta(n.categoria, n.data && dataCurta(n.data)), titulo: n.titulo,
-    href: link(`/noticias/${id}/`), acao: 'Ler a notícia', imagem: n.imagem, alt: n.imagem_alt,
+    href: link(`/noticias/${id}/`), acao: 'Ler a notícia', imagem: n.imagem, alt: n.imagem_alt, enquadre: foco(n),
   })),
 ];
 // Enquanto houver poucas notícias, completa até três quadros com o seminário e o evento mais recentes.
@@ -37,7 +37,7 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
         <div class="quadro" role="group" aria-roledescription="quadro" aria-label={`${i + 1} de ${itens.length}`}>
           <a href={d.href} {...externo(d.href)}>
             <div class="tela">
-              {d.imagem ? <img class="foto" src={link(d.imagem)} alt={d.alt ?? ''} /> : (
+              {d.imagem ? <img class="foto" src={link(d.imagem)} alt={d.alt ?? ''} style={d.enquadre} /> : (
                 <>
                   <img class="simbolo" src={link('/img/simbolo-rebradh.webp')} alt="" width="500" height="365" />
                   {d.marca ? <span class="serifa marca" aria-hidden="true">{d.marca}</span> : <span class="tocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" /></svg></span>}
@@ -117,7 +117,7 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
   .quadro a { display: block; height: 100%; text-decoration: none; color: var(--azul); }
   .quadro a:focus-visible { outline-offset: -3px; }
   .tela { position: relative; aspect-ratio: 16 / 9; background: var(--azul); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .foto { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .foto { width: 100%; height: 100%; object-fit: cover; }
   .simbolo { position: absolute; right: -30px; bottom: -40px; width: 260px; height: auto; opacity: .35; }
   .marca { position: relative; color: #fff; font-size: 96px; line-height: 1; }
   .tocar { position: relative; width: 76px; height: 76px; border-radius: 50%; background: var(--rosa); display: flex; align-items: center; justify-content: center; }

@@ -47,6 +47,7 @@ collections:
       - { name: resumo, label: Resumo, widget: text, hint: Uma ou duas frases. Aparece nos cartões e nas buscas. }
       - { name: imagem, label: Imagem, widget: image, required: false, hint: 'Deitada (paisagem), de preferência com menos de 500 KB.' }
       - { name: imagem_alt, label: Descrição da imagem, widget: string, required: false, hint: Descreva a imagem para quem usa leitor de tela. }
+      - { name: imagem_foco, label: Parte da imagem nos cartões, widget: select, options: [Topo, Centro, Base], default: Topo, required: false, hint: Os cartões cortam imagens em pé. Escolha a parte que deve aparecer. }
       - { name: destaque, label: Mostrar em destaque, widget: boolean, default: false, required: false, hint: 'Só uma notícia aparece em destaque: a mais recente entre as marcadas.' }
       - &ordem { name: ordem, label: Ordem, widget: number, value_type: int, default: 100, required: false, hint: Números menores aparecem primeiro. }
       - &provisorio { name: provisorio, label: Texto provisório, widget: boolean, default: false, required: false, hint: Mostra o selo amarelo PROVISÓRIO. Desligue quando o texto estiver pronto. Notícia provisória não passa na página inicial. }

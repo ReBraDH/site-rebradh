@@ -22,6 +22,7 @@ const noticias = defineCollection({
     resumo: z.string(),
     imagem: texto,
     imagem_alt: texto,
+    imagem_foco: z.preprocess(vazio, z.enum(['Topo', 'Centro', 'Base']).default('Topo')),
     destaque: z.preprocess(vazio, z.boolean().default(false)),
     ordem,
     provisorio,
