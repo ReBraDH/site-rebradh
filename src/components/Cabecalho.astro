@@ -13,7 +13,8 @@ const ativo = (href: string) => (href === '/' ? atual === link('/') : atual.star
     <a href={link('/')}><img class="logo" src={link('/img/logo-rebradh.webp')} width="600" height="178" alt="ReBraDH, Rede Brasileira de Pesquisa Jurídica em Direitos Humanos, página inicial" /></a>
   </div>
   <nav aria-label="Principal">
-    <div>{MENU.map((m) => <a href={link(m.href)} aria-current={ativo(m.href) ? 'page' : undefined}>{m.rotulo}</a>)}</div>
+    <button type="button" class="abre" aria-expanded="false" aria-controls="itens-menu"><span aria-hidden="true">☰</span> Menu</button>
+    <div id="itens-menu">{MENU.map((m) => <a href={link(m.href)} aria-current={ativo(m.href) ? 'page' : undefined}>{m.rotulo}</a>)}</div>
   </nav>
   <Faixas />
 </header>
@@ -31,4 +32,16 @@ const ativo = (href: string) => (href === '/' ? atual === link('/') : atual.star
   nav a:hover { color: #fff; border-color: rgba(255, 255, 255, .5); }
   nav a[aria-current] { font-weight: 700; border-color: var(--amarelo); }
   nav a:focus-visible { outline-color: var(--amarelo); outline-offset: -4px; }
+  .abre { display: none; }
+  @media (max-width: 760px) {
+    .marca { padding: 16px 24px; } .logo { height: auto; width: 230px; } .rede { display: none; }
+    .abre { display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px 32px; background: none; border: 0; color: #fff; font: 600 16px var(--sans); cursor: pointer; }
+    nav div { display: none; min-width: 0; padding: 0 28px 12px; }
+    nav.aberto div { display: flex; flex-direction: column; }
+    nav a { padding: 12px 4px; }
+  }
 </style>
+<script>
+  const b = document.querySelector<HTMLElement>('.abre')!;
+  b.addEventListener('click', () => { const a = b.parentElement!.classList.toggle('aberto'); b.setAttribute('aria-expanded', String(a)); });
+</script>

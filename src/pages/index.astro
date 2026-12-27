@@ -2,20 +2,28 @@
 import Base from '../layouts/Base.astro';
 import Destaques from '../components/Destaques.astro';
 import Faixas from '../components/Faixas.astro';
-import { cor, dataCurta, eventosRealizados, gts, link, programas, site, textoPagina, totalRegioes } from '../lib/rede';
+import { cor, eventosRealizados, gts, link, noticias, programas, site, textoPagina, totalRegioes } from '../lib/rede';
 
 const { titulo, introducao } = await textoPagina('inicio');
 // O trecho entre *asteriscos* no título aparece em rosa e itálico.
 const partes = titulo.split('*');
-const ultimo = eventosRealizados[0];
-const recentes = eventosRealizados.slice(0, 3);
-const ciclo = ultimo?.ciclo ?? 'Eventos realizados';
 const numeros = [
   ['2019', 'fundada na sede da Capes'],
   [`${totalRegioes} regiões`, 'presença em todo o Brasil'],
   [programas.length, 'programas de pós-graduação'],
   [gts.length, 'Grupos de Trabalho'],
 ];
+const videos = eventosRealizados.filter((e) => e.gravacao && e.capa).slice(0, 3);
+// As duas notícias prontas mais recentes; o que a notícia não define no cartão vem dela mesma.
+const novidades = noticias.filter((n) => !n.data.provisorio).slice(0, 2).map(({ id, data: n }) => ({
+  rotulo: n.inicio.rotulo ?? n.categoria,
+  titulo: n.inicio.titulo ?? n.titulo,
+  resumo: n.inicio.resumo ?? n.resumo,
+  imagem: n.inicio.imagem ?? n.imagem,
+  livro: n.inicio.capa_de_livro,
+  href: n.inicio.link ?? link(`/noticias/${id}/`),
+  acao: n.inicio.acao ?? 'Ler a notícia',
+}));
 const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCompare(b.sigla, 'pt-BR'));
 ---
 <Base descricao={introducao}>
@@ -25,7 +33,7 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
         <span class="olho verde">Pesquisa · Direitos humanos · Cooperação</span>
         <h1>{partes.map((t, i) => (i % 2 ? <em>{t}</em> : t))}</h1>
         <p>{introducao}</p>
-        <div class="linha botoes"><a class="botao" href={link('/a-rede/')}>Conheça a Rede <span aria-hidden="true">→</span></a><a class="botao contorno" href={site.youtube}>Assista no YouTube</a></div>
+        <div class="linha botoes"><a class="botao" href={link('/a-rede/')}>Conheça a Rede <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="painel"><Destaques /></div>
     </div>
@@ -36,13 +44,41 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
     <div class="faixa">{numeros.map(([n, t]) => <div class="coluna"><strong>{n}</strong><span>{t}</span></div>)}</div>
   </section>
 
+  <section class="faixa coluna novas">
+    <div class="entre"><div class="coluna cabeca"><span class="olho">Notícias e publicações</span><h2>Acompanhe a Rede</h2></div><div class="linha botoes"><a class="botao contorno" href={link('/noticias/')}>Todas as notícias</a><a class="botao contorno" href={link('/publicacoes/')}>Publicações</a></div></div>
+    <div class="pares">
+      {novidades.map((n) => (
+        <article class="cartao">
+          {n.imagem && <img src={link(n.imagem)} alt="" class:list={{ livro: n.livro }} loading="lazy" />}
+          <div class="coluna"><span class="rotulo">{n.rotulo}</span><h3>{n.titulo}</h3><p class="miudo">{n.resumo}</p><a href={n.href} aria-label={`${n.acao}: ${n.titulo}`}>{n.acao} →</a></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {videos.length > 0 && (
+    <section class="lilas">
+      <div class="faixa coluna videos">
+        <div class="entre"><div class="coluna cabeca"><span class="olho">Vídeos</span><h2>Reveja o I Ciclo de Workshops</h2></div><a class="botao contorno" href={site.youtube}>Ver todos no YouTube</a></div>
+        <div class="trio">
+          {videos.map((e) => (
+            <a href={e.gravacao}>
+              <span class="capa"><img src={link(e.capa!)} alt="" loading="lazy" /><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" /></svg></i>{e.duracao && <b>{e.duracao}</b>}</span>
+              <span class="rotulo">{[e.etapa, e.painel].filter(Boolean).join(' · ')}</span><span class="serifa titulo">{e.titulo}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="faixa coluna gts">
     <div class="entre">
       <div class="coluna cabeca"><span class="olho">Grupos de Trabalho</span><h2>{gts.length} GTs, uma agenda comum de pesquisa</h2></div>
-      <a class="botao contorno" href={link('/grupos-de-trabalho/')}>Ver ementas e membros</a>
+      <a class="botao contorno" href={link('/grupos-de-trabalho/')}>Ver todos os {gts.length} GTs</a>
     </div>
     <div class="lista">
-      {gts.map((g) => <a href={link(`/grupos-de-trabalho/#gt-${g.numero}`)}><span class="num" style={`background:${cor(g.numero - 1)}`}>GT {g.numero}</span><span>{g.titulo}</span></a>)}
+      {gts.slice(0, 6).map((g) => <a href={link(`/grupos-de-trabalho/#gt-${g.numero}`)}><span class="num" style={`background:${cor(g.numero - 1)}`}>GT {g.numero}</span><span>{g.titulo}</span></a>)}
     </div>
   </section>
 
@@ -55,24 +91,6 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
     </div>
   </section>
 
-  {recentes.length > 0 && (
-    <section class="faixa linha aconteceu">
-      <div class="coluna intro">
-        <span class="olho">Já aconteceu</span><h2>{ciclo}</h2>
-        <p class="apoio">Os encontros do ciclo foram transmitidos e estão gravados no canal da Rede no YouTube.</p>
-        <div class="linha botoes"><a class="botao contorno" href={link('/eventos/')}>Ver eventos</a><a class="botao contorno" href={link('/noticias/')}>Ver notícias</a></div>
-      </div>
-      <div class="cartoes">
-        {recentes.map((e, i) => (
-          <a href={e.gravacao ?? link('/eventos/')} style={`--c:${cor(i)}`}>
-            <span class="rotulo">{[e.etapa, dataCurta(e.data)].filter(Boolean).join(' · ')}</span>
-            <span class="serifa titulo">{e.titulo}</span>
-            <span class="ver">{e.gravacao ? 'Assistir no YouTube →' : 'Ver eventos →'}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
 </Base>
 <style>
   .abertura { background: #fff; overflow: hidden; }
@@ -85,7 +103,6 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
   .chamada .botoes { margin-top: 6px; }
   .painel { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
   .titulo { font-size: 22px; line-height: 1.25; }
-  .ver { font-size: 15px; font-weight: 600; color: var(--rosa); }
 
   .numeros { background: var(--azul); color: #fff; }
   .numeros .faixa { padding-block: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; }
@@ -95,23 +112,43 @@ const comLogo = programas.filter((p) => p.logo).sort((a, b) => a.sigla.localeCom
 
   .gts { padding-block: 96px 40px; gap: 40px; }
   .cabeca { gap: 12px; max-width: 700px; }
-  .gts h2, .aconteceu h2 { font-size: 44px; line-height: 1.1; }
+  .cabeca h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.1; }
   .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0 32px; }
   .lista a { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linha); text-decoration: none; color: var(--azul); font-size: 16px; font-weight: 500; line-height: 1.4; }
   .lista a:hover { color: var(--rosa); }
   .num { flex: 0 0 46px; height: 28px; border-radius: 4px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
-  .membros { margin-top: 56px; }
+  .gts { padding-block: 72px; }
   .membros > div { padding-block: 72px; gap: 28px; align-items: center; text-align: center; }
-  .membros h2 { font-size: 40px; max-width: 760px; }
+  .membros h2 { font-size: clamp(30px, 4vw, 40px); max-width: 760px; }
   .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 1000px; }
   .logos a { width: 156px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 4px 14px rgba(22, 25, 74, .1); }
   .logos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
   @media (max-width: 480px) { .logos { gap: 12px; } .logos a { width: calc(50% - 6px); } }
 
-  .aconteceu { padding-block: 64px 96px; gap: 48px; }
-  .intro { flex: 1 1 300px; min-width: 0; gap: 16px; }
-  .cartoes { flex: 2 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
-  .cartoes a { text-decoration: none; color: var(--azul); display: flex; flex-direction: column; gap: 12px; padding: 22px 0; border-top: 3px solid var(--c); }
-  .cartoes .rotulo { color: var(--c); }
+  .novas { padding-block: 72px; gap: 32px; }
+  .pares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 24px; }
+  .pares article { display: flex; overflow: hidden; }
+  .pares img { width: 200px; flex: none; object-fit: cover; min-height: 260px; }
+  .pares .livro { object-fit: contain; background: #eeedf3; padding: 14px; }
+  .pares article > div { padding: 24px; gap: 10px; justify-content: center; }
+  h3 { font: 600 23px/1.25 var(--serifa); }
+  .pares a { font-weight: 600; font-size: 15px; }
+  .videos { padding-block: 72px; gap: 32px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; }
+  .trio a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--azul); }
+  .capa { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9; }
+  .capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .capa i { position: absolute; left: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; }
+  .capa svg { width: 24px; fill: #fff; }
+  .capa b { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.8); color: #fff; font-size: 13px; padding: 3px 7px; border-radius: 4px; }
+  @media (max-width: 560px) {
+    .abertura > div { padding-block: 40px 48px; }
+    .numeros .faixa { grid-template-columns: 1fr 1fr; } .numeros strong { font-size: 28px; }
+    .novas, .videos, .gts { padding-block: 48px; }
+    .membros > div { padding-block: 48px; }
+    .pares img { width: 120px; min-height: 0; } .pares .livro { padding: 8px; }
+    .pares article > div { padding: 16px; } h3 { font-size: 20px; }
+    .logos a { width: calc(33.33% - 8px) !important; }
+  }
 </style>

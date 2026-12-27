@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Abertura from '../components/Abertura.astro';
 import { site, textoPagina } from '../lib/rede';
 const { nome, introducao } = await textoPagina('contato');
-const assuntos = ['Quero que minha instituição participe', 'Parceria ou convite para evento', 'Dúvida sobre uma pesquisa', 'Imprensa', 'Outro assunto'];
+const assuntos = ['Parceria ou convite para evento', 'Dúvida sobre uma pesquisa', 'Imprensa', 'Outro assunto'];
 ---
 <Base titulo={nome} descricao={introducao}>
   <Abertura pagina="contato" />

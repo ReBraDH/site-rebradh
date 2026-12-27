@@ -7,3 +7,10 @@ link: "https://doity.com.br/viii-seminario-internacional-em-direitos-humanos-e-s
 ordem: 1
 provisorio: false
 publicado: true
+fotos:
+  - foto: /uploads/seminarios/iv-seminario-grupo.jpg
+    descricao: "Participantes do IV Seminário Nacional reunidos em sala, ao lado do banner da ReBraDH"
+  - foto: /uploads/seminarios/iv-seminario-palco.jpg
+    descricao: "Seis participantes em pé no palco, diante de um telão com a marca da UNESC"
+  - foto: /uploads/seminarios/iv-seminario-painel.jpg
+    descricao: "Três participantes sentadas em um painel, uma delas ao microfone, diante dos banners do OLADH e da ReBraDH"

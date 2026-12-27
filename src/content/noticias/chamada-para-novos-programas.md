@@ -5,7 +5,7 @@ resumo: "Programas interessados podem manifestar interesse até [data]."
 destaque: true
 ordem: 1
 provisorio: true
-publicado: true
+publicado: false
 ---
 
 *Texto provisório.* O conteúdo completo desta notícia ainda será escrito pela coordenação da Rede.
