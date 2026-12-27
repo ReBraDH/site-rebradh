@@ -17,13 +17,18 @@ const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', r
     <ul>
       {proximas.map((e) => {
         const href = e.inscricao ?? link('/eventos/');
+        const [mesEvento, anoEvento] = mesAno(e.data).split(' ');
         return (
           <li>
-            <time class="data" datetime={e.data.toISOString().slice(0, 10)} aria-label={dataCurta(e.data)}><strong>{dia(e.data)}</strong><span>{mesAno(e.data)}</span></time>
+            {e.quando ? (
+              <time class="data" datetime={e.data.toISOString().slice(0, 7)}><strong>{mesEvento}</strong><span>{anoEvento}</span></time>
+            ) : (
+              <time class="data" datetime={e.data.toISOString().slice(0, 10)} aria-label={dataCurta(e.data)}><strong>{dia(e.data)}</strong><span>{mesAno(e.data)}</span></time>
+            )}
             <div class="coluna">
               <h3>{e.titulo}</h3>
-              <span class="miudo">{[e.formato, e.local].filter(Boolean).join(' · ')}</span>
-              <a href={href} {...externo(href)} aria-label={`${e.inscricao ? 'Fazer inscrição' : 'Saiba mais'}: ${e.titulo}`}>{e.inscricao ? 'Fazer inscrição' : 'Saiba mais'} →</a>
+              <span class="miudo">{[e.quando, e.formato, e.local].filter(Boolean).join(' · ')}</span>
+              {(e.inscricao || !e.quando) && <a href={href} {...externo(href)} aria-label={`${e.inscricao ? 'Fazer inscrição' : 'Saiba mais'}: ${e.titulo}`}>{e.inscricao ? 'Fazer inscrição' : 'Saiba mais'} →</a>}
             </div>
           </li>
         );
