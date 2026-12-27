@@ -9,8 +9,8 @@ import { MENU, link, site } from '../lib/rede';
     <div class="coluna"><span class="nome">REBRA<span style="color:#FF5A78">D</span><span style="color:#3CC4B6">H</span></span><p>Rede Brasileira de Pesquisa Jurídica em Direitos Humanos. Fundada em setembro de 2019.</p></div>
     <nav class="coluna menu" aria-label="Rodapé"><span class="titulo">Navegação</span>{MENU.map((m) => <a href={link(m.href)}>{m.rotulo}</a>)}</nav>
     <div class="coluna"><span class="titulo">Redes e contato</span>
-      <a class="canal" href={site.youtube}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" /><path d="M10 9l5 3-5 3z" fill="currentColor" /></svg>YouTube: {site.youtube_nome}</a>
-      <a class="canal" href={site.instagram}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" /></svg>Instagram: {site.instagram_nome}</a>
+      <a class="canal" href={site.youtube} aria-label={`YouTube: ${site.youtube_nome}`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" /><path d="M10 9l5 3-5 3z" fill="currentColor" /></svg>{site.youtube_nome}</a>
+      <a class="canal" href={site.instagram} aria-label={`Instagram: ${site.instagram_nome}`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" /></svg>{site.instagram_nome}</a>
       <a class="canal" href={`mailto:${site.email}`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>{site.email}</a>
       {site.mastodon && <a href={site.mastodon}>{site.mastodon_nome} {site.mastodon_provisorio && <Provisorio />}</a>}
     </div>
