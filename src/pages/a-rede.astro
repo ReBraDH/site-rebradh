@@ -79,9 +79,11 @@ const marcos = ['#E8691C', '#F5B323', '#D4264A', '#6B2C91', '#0E7C73', '#16194A'
   .cabeca h2 { font-size: 42px; }
   .pessoas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; }
   article { background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
-  article img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
-  .sem-foto { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--linha); color: var(--texto); font-size: 15px; }
-  article .coluna { padding: 18px 20px 22px; gap: 6px; }
+  /* Fotos redondas e do mesmo tamanho; o arquivo original não é alterado. */
+  article img, .sem-foto { width: 140px; height: 140px; margin: 24px auto 0; border-radius: 50%; }
+  article img { object-fit: cover; display: block; }
+  .sem-foto { display: flex; align-items: center; justify-content: center; border: 1px solid var(--linha); color: var(--texto); font-size: 15px; }
+  article .coluna { padding: 18px 16px 24px; gap: 6px; text-align: center; }
   .cargo { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--verde); }
   .pessoa { font-size: 20px; line-height: 1.25; }
   .origem { font-size: 14px; color: var(--texto); }

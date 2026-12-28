@@ -239,7 +239,7 @@ collections:
       - { name: nome, label: Nome, widget: string }
       - { name: cargo, label: Cargo, widget: string, hint: 'Exemplo: Coordenação Norte' }
       - { name: programa, label: Programa, widget: string, hint: 'Exemplo: PPGD/UNESC' }
-      - { name: foto, label: Foto, widget: image, required: false, hint: Imagem quadrada. }
+      - { name: foto, label: Foto, widget: image, required: false, hint: Imagem quadrada com o rosto no centro. O site mostra em formato redondo. }
       - *ordem
 
   - name: historia
