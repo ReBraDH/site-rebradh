@@ -10,13 +10,6 @@ destaque: true
 ordem: 1
 provisorio: false
 publicado: true
-inicio:
-  rotulo: Livro · acesso gratuito
-  titulo: "Direitos humanos: reflexões contemporâneas, volume 1"
-  resumo: "Nove capítulos sobre vulnerabilidades sociais, Estado e democracia e políticas públicas de segurança."
-  capa_de_livro: true
-  link: https://www.ithala.com.br/wp-content/uploads/2025/03/ebook-direitos-humanos-reflexoes-contemporaneas-2024.pdf
-  acao: Abrir o PDF
 ---
 
 O livro *Direitos humanos: reflexões contemporâneas, volume 1* reúne pesquisas desenvolvidas nos programas de pós-graduação que integram a Rede Brasileira de Pesquisa Jurídica em Direitos Humanos. Organizada por Reginaldo de Souza Vieira, coordenador da Rede, a obra foi publicada em 2024 pela Editora Íthala e pode ser [lida e baixada gratuitamente no site da editora](https://www.ithala.com.br/wp-content/uploads/2025/03/ebook-direitos-humanos-reflexoes-contemporaneas-2024.pdf).
