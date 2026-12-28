@@ -43,7 +43,7 @@ const marcos = ['#E8691C', '#F5B323', '#D4264A', '#6B2C91', '#0E7C73', '#16194A'
         {coordenacao.map((p) => (
           <article>
             {p.foto ? <img src={link(p.foto)} alt={`Foto de ${p.nome}`} width="240" height="240" loading="lazy" /> : <div class="sem-foto">Foto</div>}
-            <div class="coluna"><span class="cargo">{p.cargo}</span><span class="serifa pessoa">{p.nome}</span><span class="origem">{p.programa}</span></div>
+            <div class="coluna"><span class="cargo">{p.cargo}</span><span class="serifa pessoa">{p.tratamento && <span class="tratamento">{p.tratamento} </span>}{p.nome}</span><span class="origem">{p.programa}</span></div>
           </article>
         ))}
       </div>
@@ -86,6 +86,7 @@ const marcos = ['#E8691C', '#F5B323', '#D4264A', '#6B2C91', '#0E7C73', '#16194A'
   article .coluna { padding: 18px 16px 24px; gap: 6px; text-align: center; }
   .cargo { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--verde); }
   .pessoa { font-size: 20px; line-height: 1.25; }
+  .tratamento { display: block; }
   .origem { font-size: 14px; color: var(--texto); }
 
   .memoria { padding-block: 80px 96px; gap: 24px; }

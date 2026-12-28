@@ -137,7 +137,7 @@ const gts = defineCollection({
 
 const coordenacao = defineCollection({
   loader: yml('coordenacao'),
-  schema: z.object({ nome: z.string(), cargo: z.string(), programa: z.string(), foto: texto, ordem }),
+  schema: z.object({ nome: z.string(), tratamento: texto, cargo: z.string(), programa: z.string(), foto: texto, ordem }),
 });
 
 const paginas = defineCollection({
