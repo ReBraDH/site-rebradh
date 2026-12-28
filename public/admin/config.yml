@@ -57,7 +57,7 @@ collections:
         widget: object
         required: false
         collapsed: true
-        hint: 'Opcional. A página inicial mostra as duas notícias mais recentes; aqui dá para encurtar os textos do cartão.'
+        hint: 'Opcional. O carrossel da página inicial mostra as seis notícias mais recentes; aqui dá para encurtar os textos do cartão.'
         fields:
           - { name: rotulo, label: Linha verde acima do título, widget: string, required: false }
           - { name: titulo, label: Título curto, widget: string, required: false }
@@ -117,7 +117,7 @@ collections:
         label_singular: Foto
         widget: list
         required: false
-        hint: A primeira foto aparece no carrossel da página inicial. As fotos são mostradas inteiras, sem corte.
+        hint: A primeira foto do último seminário aparece no carrossel da página inicial, enquanto houver espaço. As fotos são mostradas inteiras, sem corte.
         fields:
           - { name: foto, label: Foto, widget: image }
           - { name: descricao, label: Descrição da foto, widget: string, hint: Descreva a foto para quem usa leitor de tela. }

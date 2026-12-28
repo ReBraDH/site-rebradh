@@ -4,19 +4,20 @@ import { dataCurta, foco, link, noticias, seminarios } from '../lib/rede';
 interface Destaque { rotulo: string; titulo: string; resumo?: string; href: string; acao: string; imagem?: string; alt?: string; estilo?: string; preenche?: boolean }
 const junta = (...t: (string | undefined)[]) => t.filter(Boolean).join(' · ');
 
-// As notícias prontas (a mais recente primeiro) e os seminários com foto. Próximos eventos ficam no quadro da agenda.
+// Até seis quadros: as notícias prontas, da mais recente para a mais antiga, e, se ainda couber, o último seminário com foto.
+// Cada notícia nova entra na frente e a mais antiga sai sozinha. Próximos eventos ficam no quadro da agenda.
 // O que a notícia não define em "Cartão da página inicial" vem dela mesma.
 const itens: Destaque[] = [
-  ...noticias.filter((n) => !n.data.provisorio).slice(0, 4).map(({ id, data: n }) => ({
+  ...noticias.filter((n) => !n.data.provisorio).map(({ id, data: n }) => ({
     rotulo: n.inicio.rotulo ?? junta(n.categoria, n.data && dataCurta(n.data)), titulo: n.inicio.titulo ?? n.titulo, resumo: n.inicio.resumo ?? n.resumo,
     href: n.inicio.link ?? link(`/noticias/${id}/`), acao: n.inicio.acao ?? 'Ler a notícia',
     imagem: n.inicio.imagem ?? n.imagem, alt: n.inicio.imagem ? '' : n.imagem_alt, estilo: foco(n), preenche: !!n.inicio.imagem,
   })),
-  ...seminarios.filter((s) => !s.provisorio && s.fotos.length > 0).slice(0, 3).map((s) => ({
+  ...seminarios.filter((s) => !s.provisorio && s.fotos.length > 0).slice(0, 1).map((s) => ({
     rotulo: junta('Evento', s.quando), titulo: s.titulo, resumo: s.local,
     href: link('/eventos/#seminarios'), acao: 'Ver o seminário', imagem: s.fotos[0].foto, alt: s.fotos[0].descricao,
   })),
-];
+].slice(0, 6);
 const externo = (href: string) => (/^https?:/.test(href) ? { target: '_blank', rel: 'noopener' } : {});
 ---
 {itens.length > 0 && (
